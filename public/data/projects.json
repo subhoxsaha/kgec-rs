@@ -1,0 +1,313 @@
+[
+    {
+        "id":  "line-follower-ultrasonic",
+        "name":  "Line-Following Robot with Ultrasonic Obstacle Detection",
+        "creator":  "Avisikta Kundu",
+        "tagline":  "Autonomous line-following robot with real-time ultrasonic obstacle detection and auto-bypass",
+        "imageUrl":  "/projects/line-follow.png",
+        "imageAlt":  "Line-following robot with ultrasonic sensors for obstacle detection",
+        "wingId":  "autonomous-ai",
+        "wingName":  "Autonomous Systems \u0026 Computer Vision",
+        "category":  "Autonomous Mobile Robot",
+        "weightClass":  "Lightweight (1.5 kg)",
+        "status":  "Active Prototype",
+        "podiumsCount":  3,
+        "description":  "An autonomous line-following robot equipped with ultrasonic sensors for real-time obstacle detection and automatic path bypass. Combines PID-controlled line following with ultrasonic ranging to navigate complex tracks while avoiding obstacles without losing the primary line.",
+        "specs":  {
+                      "dimensions":  "200 × 120 × 100 mm",
+                      "weight":  "1.45 kg",
+                      "speed":  "1.2 m/s",
+                      "power":  "7.4V 2500mAh LiPo battery with BMS",
+                      "controller":  "Arduino Nano + PCA9685 PWM driver",
+                      "actuatorsOrWeapon":  "2x 12V DC geared motors + 2x ultrasonic sensors (HC-SR04)",
+                      "chassisMaterial":  "3D-printed PLA frame with aluminum reinforcement ribs"
+                  },
+        "keyFeatures":  [
+                            "PID-based line following with adaptive gain",
+                            "4-direction ultrasonic obstacle detection (20cm-400cm range)",
+                            "Auto-bypass maneuver: detects obstacle, deviates, re-acquires line",
+                            "Real-time LCD display of sensor readings and line position"
+                        ],
+        "architectureSummary":  "The robot uses an Arduino Nano for motor control and sensor reading, with IR sensors for line detection and HC-SR04 ultrasonic modules for obstacle sensing. A custom PCB integrates all components, while a dual-motor driver enables precise speed control. The firmware implements a state machine that prioritizes line following while monitoring ultrasonic inputs for automatic obstacle avoidance and path re-acquisition.",
+        "iconName":  "SensorDed"
+    },
+    {
+        "id":  "autonomous-fire-fighting-bot",
+        "name":  "Autonomous Fire Fighting Bot",
+        "creator":  "Himadri Mahata, Anup Majumder, Suyaj Paul, Sayan Mondal",
+        "tagline":  "ESP32-powered autonomous fire-fighting robot with flame direction sensing, obstacle avoidance, and targeted water suppression",
+        "imageUrl":  "/projects/fire_fighting_bot.png",
+        "imageAlt":  "Autonomous fire fighting robot with flame sensors, ultrasonic sensor, water pump, and servo-mounted nozzle",
+        "wingId":  "autonomous-ai",
+        "wingName":  "Autonomous Systems \u0026 Computer Vision",
+        "category":  "Autonomous Safety Robot",
+        "weightClass":  "Medium (2.5 kg)",
+        "status":  "Active Prototype",
+        "podiumsCount":  0,
+        "description":  "An autonomous fire-fighting mobile robot built around an ESP32 microcontroller that detects fire using multi-angle flame sensors, determines the direction of the blaze, navigates toward it while avoiding obstacles with an HC-SR04 ultrasonic sensor, and activates a relay-driven DC water pump with a servo-controlled nozzle to extinguish the fire.",
+        "specs":  {
+                      "dimensions":  "300 × 220 × 180 mm",
+                      "weight":  "2.4 kg",
+                      "speed":  "1.0 m/s",
+                      "power":  "LiPo battery with buck converter voltage regulation",
+                      "controller":  "ESP32 + BTS7960 motor driver + Relay module",
+                      "actuatorsOrWeapon":  "Johnson geared DC motors + DC water pump + SG90 servo motors",
+                      "chassisMaterial":  "Custom wooden/MDF enclosure chassis"
+                  },
+        "keyFeatures":  [
+                            "Detects fire automatically using flame sensors and identifies the direction of the fire",
+                            "Detects obstacles using HC-SR04 ultrasonic sensor and avoids collisions",
+                            "Moves toward the detected fire automatically via BTS7960-driven Johnson geared DC motors",
+                            "Activates a relay-controlled DC water pump with an SG90 servo-actuated nozzle to spray water on the fire",
+                            "Uses an ESP32 microcontroller to process sensor data and coordinate navigation and suppression"
+                        ],
+        "architectureSummary":  "The Autonomous Fire Fighting Bot uses an ESP32 microcontroller powered by a LiPo battery through a buck converter to coordinate sensing, locomotion, and suppression. Arrayed flame sensors identify the presence and direction of fire while an HC-SR04 ultrasonic sensor mounted on an SG90 servo scans for obstacles to prevent collisions. Drive commands are routed through a high-current BTS7960 motor driver to Johnson geared DC motors to approach the target, after which a relay module triggers the onboard DC water pump and a top-mounted SG90 servo aims the water spray directly at the flame.",
+        "iconName":  "Flame"
+    },
+    {
+        "id":  "text-to-braille-converter",
+        "name":  "Text to Braille Converter",
+        "creator":  "Archisman Kayal, Saptarshi Sarkar, Ranjan Bera",
+        "tagline":  "ESP32-powered offline tactile Braille display using a 6-solenoid pin matrix and local web app interface",
+        "imageUrl":  "/projects/text-2-braille.png",
+        "imageAlt":  "Text to Braille converter device with six push-pull solenoids, ESP32 module, LCD screen, and Li-ion battery pack",
+        "wingId":  "autonomous-ai",
+        "wingName":  "Autonomous Systems \u0026 Computer Vision",
+        "category":  "Assistive Technology",
+        "weightClass":  "Lightweight (1.2 kg)",
+        "status":  "Active Prototype",
+        "podiumsCount":  0,
+        "description":  "A low-cost assistive device that converts typed text into tactile Braille patterns using six push-pull solenoid pins arranged in a 2×3 Braille cell. Built around an ESP32 Dev Module, it operates offline via a local web app for text input and manual pin control, with real-time status displayed on an onboard LCD screen—making Braille learning accessible in schools and homes.",
+        "specs":  {
+                      "dimensions":  "250 × 150 × 80 mm",
+                      "weight":  "1.2 kg",
+                      "speed":  "N/A",
+                      "power":  "Lithium-ion battery pack / SMPS power supply with buck converter",
+                      "controller":  "ESP-32 DEV Module + BTS-7960 driver modules + 1N4007 flyback diodes",
+                      "actuatorsOrWeapon":  "6x Push-pull solenoid pins (2×3 Braille cell) + 16×2 LCD screen",
+                      "chassisMaterial":  "Transparent/neon acrylic instrument enclosure"
+                  },
+        "keyFeatures":  [
+                            "Converts typed text into Braille automatically",
+                            "Uses six push-pull solenoid pins to produce tactile Braille dots",
+                            "Works offline without an internet connection",
+                            "Allows text input and manual control through a web app",
+                            "Provides a low-cost device for Braille learning in schools and homes"
+                        ],
+        "architectureSummary":  "The Text to Braille Converter is powered by an ESP-32 DEV Module that hosts a local offline web interface for receiving text input and manual dot control commands. Typed characters are mapped to 6-bit Braille patterns and driven through BTS-7960 driver modules protected by 1N4007 flyback diodes to actuate six push-pull solenoids arranged in a standard 2×3 tactile cell. An onboard 16×2 LCD screen displays connection and input status, while a lithium-ion battery pack (or SMPS) regulated by a buck converter supplies power to the logic and solenoid stages.",
+        "iconName":  "Braille"
+    },
+    {
+        "id":  "ac-to-dc-converter",
+        "name":  "AC to DC Converter (+5V and +3.3V)",
+        "creator":  "Adrija Datta",
+        "tagline":  "Dual-rail linear power supply converting AC mains into regulated +5V and +3.3V DC outputs for microcontrollers and digital circuits",
+        "imageUrl":  "/projects/ac-to-dc.png",
+        "imageAlt":  "AC to DC converter circuit on a breadboard with 12-0-12V step-down transformer, 1N4007 bridge rectifier, filter capacitors, and dual voltage regulators",
+        "wingId":  "embedded-power",
+        "wingName":  "Embedded Systems \u0026 Power Electronics",
+        "category":  "Power Electronics",
+        "weightClass":  "Benchtop (0.8 kg)",
+        "status":  "Active Prototype",
+        "podiumsCount":  0,
+        "description":  "A dual-output AC-to-DC power supply unit that steps down AC mains voltage using a 12-0-12V transformer, rectifies it via a 1N4007 diode bridge, smooths the ripple with 1000 µF filter capacitors, and regulates steady +5V and +3.3V DC rails for microcontrollers, sensors, logic gates, and low-voltage digital circuits.",
+        "specs":  {
+                      "dimensions":  "220 × 120 × 65 mm",
+                      "weight":  "0.8 kg",
+                      "speed":  "N/A",
+                      "power":  "230V AC input via 12-0-12V step-down transformer with fuse protection",
+                      "controller":  "7809 (+5V rail) \u0026 AMS1117 (+3.3V rail) linear voltage regulators",
+                      "actuatorsOrWeapon":  "1N4007 bridge rectifier + 1000 µF filter capacitors + Red/Yellow status LEDs",
+                      "chassisMaterial":  "Breadboard prototyping platform"
+                  },
+        "keyFeatures":  [
+                            "Provides regulated +5V and +3.3V DC supplies to low-voltage electronic circuits",
+                            "Powers microcontroller boards such as Arduino and compatible embedded systems",
+                            "Supplies clean power to sensors and modules operating at 5V or 3.3V",
+                            "Drives logic gates, ICs, and general digital prototyping circuits with LED rail indicators"
+                        ],
+        "architectureSummary":  "The AC to DC Converter begins with a fuse-protected 12-0-12V step-down transformer that lowers high-voltage AC to a safe secondary level. Four 1N4007 diodes arranged as a full-wave bridge rectifier convert the AC waveform into pulsating DC, which is filtered by 1000 µF electrolytic capacitors to reduce voltage ripple. The smoothed DC bus feeds linear regulation stages—producing regulated +5V and +3.3V outputs via an AMS1117 regulator—with current-limited red and yellow LEDs indicating active output rails on the breadboard.",
+        "iconName":  "Zap"
+    },
+    {
+        "id":  "smart-waste-bin",
+        "name":  "Smart Waste Bin",
+        "creator":  "Soumyadeep Das, Ankan Biswas, Ritam Das",
+        "tagline":  "AI-powered automated waste sorting and fill-level monitoring bin",
+        "imageUrl":  "/projects/smart-bin.png",
+        "imageAlt":  "Smart waste bin with AI classification and fill sensors",
+        "wingId":  "autonomous-ai",
+        "wingName":  "Autonomous Systems \u0026 Computer Vision",
+        "category":  "Environmental IoT",
+        "weightClass":  "Medium (3.5 kg)",
+        "status":  "Active Prototype",
+        "podiumsCount":  2,
+        "featuredAward":  "Innovation Award (KGEC TechFest 2024)",
+        "description":  "An intelligent waste bin that uses computer vision and fill-level sensors to automatically classify and sort waste materials. The bin detects when waste is deposited, identifies the material type using a trained ML model, and directs it to the appropriate compartment (recyclable, organic, general). It also wirelessly reports fill levels to cleaning staff for optimized collection routes.",
+        "specs":  {
+                      "dimensions":  "300 × 300 × 600 mm (H)",
+                      "weight":  "3.45 kg",
+                      "speed":  "N/A",
+                      "power":  "12V 5Ah Li-ion battery with solar trickle charge",
+                      "controller":  "ESP32-S3 with camera module",
+                      "actuatorsOrWeapon":  "Stepper motor-driven sorting flaps + ultrasonic fill sensor",
+                      "chassisMaterial":  "ABS plastic body with acrylic sorting compartment"
+                  },
+        "keyFeatures":  [
+                            "Real-time computer vision waste classification (plastic, paper, metal, organic)",
+                            "Ultrasonic fill-level monitoring with 5% accuracy",
+                            "Auto-sorting mechanism with 3 compartments",
+                            "WiFi connectivity for remote monitoring and collection optimization",
+                            "Mobile app integration for status and alerts",
+                            "Energy-efficient operation with solar supplemental charging"
+                        ],
+        "architectureSummary":  "The Smart Waste Bin integrates an ESP32-S3 microcontroller with aOV2640 camera module for on-device image processing using TensorFlow Lite Micro. A ultrasonic ranger (HC-SR04) measures waste height in the compartment. Stepper motors control three diverter flaps that route classified waste into respective bins. Firmware implements a YOLO-inspired lightweight detection model running at 5fps on the ESP32-S3. Data is transmitted via MQTT to a cloud dashboard where cleaning staff can view real-time fill levels, waste type counts, and optimize collection routes. All processing happens locally on the device to ensure privacy and low latency.",
+        "iconName":  "Trash"
+    },
+    {
+        "id":  "smart-plant-monitoring-system",
+        "name":  "Smart Plant Monitoring System",
+        "creator":  "Soham Maiti, Himadri Mukherjee, Indrajit Sarkar",
+        "tagline":  "Solar-powered offline automated plant monitoring and irrigation system with Arduino Uno, OLED \u0026 4-digit telemetry",
+        "imageUrl":  "/projects/smart-plant-monitor.png",
+        "imageAlt":  "Smart Plant Monitoring System with Arduino Uno, soil moisture sensor, OLED display, 4-digit display, water pump, and solar charging setup",
+        "wingId":  "embedded-power",
+        "wingName":  "Embedded Systems \u0026 Power Electronics",
+        "category":  "Agricultural IoT",
+        "weightClass":  "Benchtop (1.5 kg)",
+        "status":  "Active Prototype",
+        "podiumsCount":  0,
+        "description":  "An offline automated plant care and soil moisture monitoring system built around an Arduino Uno. It continuously measures soil moisture, displays live readings on an OLED screen and 4-digit LED display, automatically triggers a relay-controlled water pump when soil dries out, and harvests solar energy via a TP4056 charger, voltage booster, and LDR-based solar tracking.",
+        "specs":  {
+                      "dimensions":  "350 × 250 × 180 mm",
+                      "weight":  "1.5 kg",
+                      "speed":  "N/A",
+                      "power":  "Solar panel + TP4056 charging module + battery + voltage booster",
+                      "controller":  "Arduino Uno + Relay module + LDR solar tracking sensors",
+                      "actuatorsOrWeapon":  "Water pump + Soil moisture sensor + OLED display + 4-digit display",
+                      "chassisMaterial":  "Foam board \u0026 breadboard prototyping base"
+                  },
+        "keyFeatures":  [
+                            "Automatically monitors soil moisture using a soil moisture sensor",
+                            "Arduino Uno processes sensor data and displays moisture levels on OLED and 4-digit displays",
+                            "Automatic relay-controlled water pump irrigation without requiring an internet connection",
+                            "Solar panel tracking using LDR sensors with TP4056 battery charging and voltage booster",
+                            "Designed for home gardens, indoor plants, agriculture, and greenhouse moisture management"
+                        ],
+        "architectureSummary":  "The Smart Plant Monitoring System uses an Arduino Uno to read analog soil moisture levels and light intensity from LDR sensors. Moisture status and system state are rendered locally on an I2C OLED display alongside a 4-digit 7-segment display, while a relay module automatically actuates the water pump whenever moisture drops below the threshold. Power is supplied by a rechargeable battery charged by a solar panel through a TP4056 module and stepped up via a voltage booster, with LDR sensors enabling solar tracking for offline operation in gardens and greenhouses.",
+        "iconName":  "Sprout"
+    },
+    {
+        "id":  "smart-attendance-system",
+        "name":  "Smart Attendance System",
+        "creator":  "Sumit Sinha, Ankan Biswas, Adrija Biswas, Udita Mukherjee",
+        "tagline":  "Touchless real-time facial recognition attendance system with directional IN/OUT tracking and Flask admin dashboard",
+        "imageUrl":  "/projects/smart-attendance.png",
+        "imageAlt":  "Smart Attendance System running real-time YuNet and SFace facial recognition with OUTSIDE/INSIDE directional tracking and Flask web dashboard",
+        "wingId":  "autonomous-ai",
+        "wingName":  "Autonomous Systems \u0026 Computer Vision",
+        "category":  "Computer Vision \u0026 AI",
+        "weightClass":  "Software / Edge Vision",
+        "status":  "Active Prototype",
+        "podiumsCount":  0,
+        "description":  "A touchless computer-vision attendance system built with Python, OpenCV, YuNet face detection, and SFace recognition. It performs real-time directional IN/OUT boundary tracking to log entry/exit timestamps and session durations into an SQLite database, paired with a secure Flask admin dashboard for student registration, proxy prevention, and report exporting.",
+        "specs":  {
+                      "dimensions":  "Software + PC/USB Webcam (ESP32-CAM planned)",
+                      "weight":  "N/A",
+                      "speed":  "Real-time video inference",
+                      "power":  "Host PC / USB power",
+                      "controller":  "Python + OpenCV + YuNet + SFace + Flask",
+                      "actuatorsOrWeapon":  "PC/USB Webcam + SQLite database + Password hashing \u0026 .env security",
+                      "chassisMaterial":  "Edge camera \u0026 web application stack"
+                  },
+        "keyFeatures":  [
+                            "Touchless real-time attendance capture using YuNet and SFace facial recognition",
+                            "Directional IN/OUT boundary tracking with automatic duration calculation",
+                            "Proxy prevention and safe student registration workflow",
+                            "Flask-powered admin web dashboard with attendance analytics and report exporting",
+                            "Privacy-first data security with password hashing and environment-based secrets (.env)"
+                        ],
+        "architectureSummary":  "The Smart Attendance System processes live video frames from a PC/USB webcam (with ESP32-CAM integration planned) using OpenCV, YuNet for fast face detection, and SFace for identity embedding matching. A virtual boundary splits the frame into OUTSIDE and INSIDE zones to detect directional crossings, logging IN/OUT events and stay durations to SQLite. A Flask web application serves the admin dashboard for managing registered students, viewing daily attendance metrics, and exporting reports, secured with password hashing and .env configuration.",
+        "iconName":  "ScanFace"
+    },
+    {
+        "id":  "iroc-2024-project-dunerover",
+        "name":  "IROC 2024 : Project DuneRover",
+        "creator":  "KGEC Robotics Society Flagship Rover Team",
+        "tagline":  "Six-wheel rocker-bogie autonomous rover with articulated manipulator arm, depth camera mast, and modular electronics bay",
+        "imageUrl":  "/projects/dune-rover.png",
+        "images": [
+        "/projects/dune-rover-alt.png"
+    ],
+
+        "imageAlt":  "IROC 2024 Project DuneRover 6-wheel rocker-bogie rover CAD assembly and aluminum chassis prototype with manipulator arm and depth camera",
+        "annotationImageUrl":  "/projects/dune-rover.png",
+        "partAnnotations":  [
+                                {
+                                    "id":  "electronics-deck",
+                                    "label":  "Electronics Deck",
+                                    "description":  "Dedicated mounting platform for controllers, drivers, and battery switchover circuitry with open airflow.",
+                                    "targetX":  20,
+                                    "targetY":  38,
+                                    "labelX":  18,
+                                    "labelY":  14
+                                },
+                                {
+                                    "id":  "modular-frame",
+                                    "label":  "Modular Aluminum Frame",
+                                    "description":  "Extruded aluminum chassis housing electronic components and supporting payload attachments.",
+                                    "targetX":  48,
+                                    "targetY":  24,
+                                    "labelX":  49,
+                                    "labelY":  9
+                                },
+                                {
+                                    "id":  "rocker-bogie",
+                                    "label":  "Rocker Bogie",
+                                    "description":  "Passive six-wheel differential rocker-bogie suspension linkage built for rough-terrain stability.",
+                                    "targetX":  73,
+                                    "targetY":  44,
+                                    "labelX":  82,
+                                    "labelY":  18
+                                },
+                                {
+                                    "id":  "drive-wheels",
+                                    "label":  "Six-Wheel Differential Drive",
+                                    "description":  "High-torque geared DC motors paired with off-road pneumatic wheels for autonomous traversal.",
+                                    "targetX":  68,
+                                    "targetY":  76,
+                                    "labelX":  74,
+                                    "labelY":  90
+                                }
+                            ],
+        "wingId":  "autonomous-ai",
+        "wingName":  "Autonomous Systems \u0026 Computer Vision",
+        "category":  "Flagship Rover (IROC 2024)",
+        "weightClass":  "Heavyweight Group Build",
+        "status":  "Flagship Prototype",
+        "podiumsCount":  0,
+        "featuredAward":  "IROC 2024 Flagship Club Group Project",
+        "isFlagship":  true,
+        "projectScale":  "Flagship Group Project",
+        "description":  "One of the largest multi-disciplinary group builds of the KGEC Robotics Society, engineered for IROC 2024. Project DuneRover combines a custom modular aluminum extrusion chassis with a six-wheel differential rocker-bogie suspension, an articulated robotic manipulator arm, a mast-mounted depth camera for autonomous navigation, ventilated electronics housings, closed-loop feedback control, and a custom battery switchover circuit.",
+        "specs":  {
+                      "dimensions":  "Modular 6-Wheel Rover Chassis",
+                      "weight":  "Heavyweight Rover Class",
+                      "speed":  "Six-Wheel Differential Drive",
+                      "power":  "Dual-battery architecture with Custom Battery Switchover Circuit",
+                      "controller":  "Customised Autonomous Drive + Closed-Loop Feedback Systems",
+                      "actuatorsOrWeapon":  "Articulated Manipulator Arm + 6x Off-Road Drive Wheels + Depth CAM",
+                      "chassisMaterial":  "Modular aluminum extrusion frame with ventilated electronics housings \u0026 rocker-bogie linkage"
+                  },
+        "keyFeatures":  [
+                            "Custom modular design with dedicated housings for electronic components and better airflow",
+                            "Six-wheel differential drive on a Rocker-Bogie suspension for rough-terrain traversal",
+                            "Customised autonomous drive with simple and efficient algorithm selection",
+                            "Closed-loop feedback systems for precise locomotion and manipulator control",
+                            "Articulated manipulator arm and mast-mounted Depth CAM for perception and grasping",
+                            "Custom battery switchover circuit for uninterrupted power management"
+                        ],
+        "architectureSummary":  "Project DuneRover is built around a modular aluminum extrusion chassis featuring dedicated ventilated housings for electronic components and a custom battery switchover circuit for continuous power redundancy. Locomotion is handled by a six-wheel differential drive mounted on a passive Rocker-Bogie suspension for uneven terrain stability. Onboard autonomy pairs a mast-mounted Depth CAM with efficient algorithm selection and closed-loop feedback control, while a multi-DOF manipulator arm enables object retrieval and manipulation tasks.",
+        "iconName":  "Compass"
+    }
+]
