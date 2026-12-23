@@ -360,4 +360,121 @@ export const TECHTIX_ZYRO_EVENTS: FestEvent[] = [
     ],
     bannerUrl: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80',
   },
+
+  {
+    id: 'ws-online-classes',
+    fest: 'WORKSHOP',
+    title: 'Interactive Online Classes',
+    tagline: 'Live guided training in Robotics, AI, Electronics & Automation',
+    category: 'Online Learning',
+    arenaOrTrack: 'Virtual classroom via live video sessions',
+    prizePool: 'Certificate of Completion',
+    teamSize: 'Individual',
+    duration: '4–6 Weeks',
+    description:
+      'Our live online sessions deliver practical, guided training in Robotics, Artificial Intelligence, Electronics, and Automation, bridging the gap between academic curricula and industry-ready technical skills.',
+    rulesHighlights: [
+      'Live demonstrations',
+      'Expert mentorship',
+      'Interactive Q&A',
+      'Dedicated doubt-clearing sessions',
+    ],
+    specsRequirements: [
+      'Stable internet connection',
+      'Webcam and microphone',
+      'PC/Laptop with admin access',
+    ],
+    bannerUrl: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
+    ],
+  },
+
+  {
+    id: 'ws-offline-workshops',
+    fest: 'WORKSHOP',
+    title: 'Hands-On Offline Workshops',
+    tagline: 'Beginner-friendly learning-by-doing workshops',
+    category: 'Offline Workshop',
+    arenaOrTrack: 'KGEC Robotics Society Hardware Makerspace',
+    prizePool: 'Certificate + Project Kit',
+    teamSize: 'Individual / Pairs',
+    duration: '2-Day Weekend',
+    description:
+      'The Robotics Society hosts interactive, beginner-friendly workshops designed to turn curiosity into real-world capability through a "learning-by-doing" approach.',
+    rulesHighlights: [
+      'Step-by-step guidance from experienced senior members',
+      'Hands-on project building',
+      'Collaborative teamwork with fellow makers',
+    ],
+    specsRequirements: [
+      'No prior robotics experience required',
+      'Laptop recommended',
+      'On-site hardware provided',
+    ],
+    bannerUrl: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1542621616217-943b48f7213e?auto=format&fit=crop&w=800&q=80',
+    ],
+  },
+
+  {
+    id: 'ws-expert-seminars',
+    fest: 'WORKSHOP',
+    title: 'Expert Seminar Series',
+    tagline: 'Guest talks from robotics and automation industry leaders',
+    category: 'Seminar Series',
+    arenaOrTrack: 'KGEC Auditorium / Hybrid Online',
+    prizePool: 'Attendance Certificate',
+    teamSize: 'Individual',
+    duration: '2–3 Hours per session',
+    description:
+      'We regularly organize specialized seminars featuring guest speakers and industry leaders from the fields of robotics and automation.',
+    rulesHighlights: [
+      'Direct interaction with domain experts',
+      'Insights into emerging technologies',
+      'Dedicated Q&A sessions to resolve technical queries',
+    ],
+    specsRequirements: [
+      'Prior registration required',
+      'Valid student ID',
+      'Notebook and pen',
+    ],
+    bannerUrl: 'https://images.unsplash.com/photo-1544717297-fa6524897251?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1544717297-fa6524897251?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80',
+    ],
+  },
+
+  {
+    id: 'ws-mini-projects',
+    fest: 'WORKSHOP',
+    title: 'Mini-Projects & Mentorship',
+    tagline: 'Structured mini-projects with one-on-one mentor supervision',
+    category: 'Mentorship Program',
+    arenaOrTrack: 'KGEC Robotics Society Project Lab',
+    prizePool: 'Project Completion Certificate',
+    teamSize: 'Individual / Teams of 2–3',
+    duration: '4–8 Weeks',
+    description:
+      'Put your knowledge to the test with structured mini-project assignments designed to give you authentic, end-to-end engineering experience.',
+    rulesHighlights: [
+      'One-on-one mentor supervision',
+      'Practical problem-solving',
+      'Continuous exposure to new tools and technologies',
+    ],
+    specsRequirements: [
+      'Basic programming or electronics knowledge',
+      'Weekly mentor check-ins',
+      'Final project demo required',
+    ],
+    bannerUrl: 'https://images.unsplash.com/photo-1556157382-92edaa3424b7?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1556157382-92edaa3424b7?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80',
+    ],
+  },
 ];
