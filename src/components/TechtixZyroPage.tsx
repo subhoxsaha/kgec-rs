@@ -239,8 +239,20 @@ export const TechtixZyroPage: React.FC<TechtixZyroPageProps> = ({ onBack }) => {
   const eventsList = festEvents && festEvents.length > 0 ? festEvents : TECHTIX_ZYRO_EVENTS;
   const staticZyroTracks = TECHTIX_ZYRO_EVENTS.filter((e) => e.fest === 'ZYRO');
 
+  // Canonical TECHTIX championship tracks — always render the 4 expected arenas.
+  // Store/CMS edits replace a canonical track by id; non-canonical TECHTIX entries
+  // (e.g. from /public/data/events.json hydration) are excluded so the championship
+  // lineup is never shortened or swapped for different events.
+  const canonicalTechtixTracks = TECHTIX_ZYRO_EVENTS.filter((e) => e.fest === 'TECHTIX');
+  const techtixEventsRaw = eventsList.filter((e) => e.fest === 'TECHTIX');
+  const techtixEventsMap = new Map(canonicalTechtixTracks.map((e) => [e.id, e]));
+  techtixEventsRaw.forEach((e) => {
+    if (techtixEventsMap.has(e.id)) techtixEventsMap.set(e.id, e);
+  });
+  const techtixEvents = Array.from(techtixEventsMap.values());
+
   const [activeNav, setActiveNav] = useState<'all' | 'techtix' | 'zyro' | 'workshops' | 'gallery'>('all');
-  const [selectedTechtixId, setSelectedTechtixId] = useState<string>(eventsList[0]?.id || 'tt-robowars-heavy');
+  const [selectedTechtixId, setSelectedTechtixId] = useState<string>(techtixEvents[0]?.id || 'tt-robosoccer-turf');
   const [selectedGalleryPhoto, setSelectedGalleryPhoto] = useState<string | null>(null);
   const [isTechtixExpanded, setIsTechtixExpanded] = useState<boolean>(false);
   const [activeTechtixImgIdx, setActiveTechtixImgIdx] = useState<number>(0);
@@ -257,7 +269,6 @@ export const TechtixZyroPage: React.FC<TechtixZyroPageProps> = ({ onBack }) => {
     (isDark ? (metadata.logo2Dark || metadata.logo2) : (metadata.logo2Light || metadata.logo2)) ||
     (isDark ? DEFAULT_KRS_LOGO_DARK : DEFAULT_KRS_LOGO_LIGHT);
 
-  const techtixEvents = eventsList.filter((e) => e.fest === 'TECHTIX');
   const contextZyroEvents = eventsList.filter((e) => e.fest === 'ZYRO');
   // Always render all 4 Zyro tracks; supplement from static data if context is incomplete
   const zyroEventsRaw =

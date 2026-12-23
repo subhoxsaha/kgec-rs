@@ -1,83 +1,114 @@
 {
   "festEvents": [
     {
-      "id": "tt-robowars-heavy",
+      "id": "tt-robosoccer-turf",
       "fest": "TECHTIX",
-      "title": "ROBO-CLASH: Heavyweight Robowars",
-      "tagline": "Extreme Mechatronics Combat in 60kg Steel Cage",
-      "category": "Combat Mechatronics",
-      "arenaOrTrack": "Reinforced 8mm Polycarbonate & Steel Arena with Pneumatic Hazards",
-      "prizePool": "₹60,000+",
-      "teamSize": "3–6 Engineers",
-      "duration": "3 Elimination Rounds",
-      "description": "The crowning jewel of TECHTIX. Custom armor plates, high-tensile hardened S7 steel spinning drums, high-torque brushless drive systems, and pneumatic flippers clash in an enclosed bulletproof arena to determine the supreme combat machine.",
-      "rulesHighlights": [
-        "Maximum weight cap: 60.0 kg (including weapon batteries)",
-        "Failsafe wireless RC cutoffs with high-current isolation link required",
-        "Active weapon mandatory (Spinning bar, vertical disc, pneumatic flipper, lifter)",
-        "3-minute match duration with active pit-fall trap at 90 seconds mark"
-      ],
-      "specsRequirements": [
-        "Voltage limit: 48V DC max",
-        "S7/Hardox 500 armor plating allowed",
-        "Dual optical & hardware RF link verification"
-      ],
-      "bannerUrl": "/events/tt-1.jpg",
-      "images": [
-        "/events/tt-1.jpg",
-        "/events/tt-2.jpg"
-      ]
-    },
-    {
-      "id": "tt-robowars-feather",
-      "fest": "TECHTIX",
-      "title": "SPARK-ARENA: Featherweight 15kg",
-      "tagline": "High-RPM Vertical Spinners & Rapid Wedge Combat",
-      "category": "Combat Mechatronics",
-      "arenaOrTrack": "Standard 4m x 4m Combat Ring with Pit Trap & Floor Grinders",
-      "prizePool": "₹35,000+",
+      "title": "Robo Soccer",
+      "tagline": "RC bots battle for ball possession on a walled turf arena",
+      "category": "Arena Sport",
+      "arenaOrTrack": "Walled synthetic turf pitch with goals at each end",
+      "prizePool": "₹20,000+",
       "teamSize": "2–4 Members",
-      "duration": "Double Elimination Bracket",
-      "description": "Lightning agility meets destructive impact. High-RPM spinning blades, invertible wedge bots, and pneumatic lifters battle at breakneck speed across high-hazard steel terrain.",
+      "duration": "2 Halves of 5 Minutes",
+      "description": "Teams pilot remote-controlled bots on a walled turf arena to push or kick a ball into the opponent’s goal. Matches test drivetrain agility, ball-handling attachments (like scoops or dribblers), and defensive blocking.",
       "rulesHighlights": [
-        "Weight cap: 15.0 kg (+5% leeway for walking/shuffling mechanisms)",
-        "Single-fault dropouts: 10-second count out on total loss of mobility",
-        "Modular battery casing with flame-retardant silicone insulation"
+        "Bots must remain within the walled turf arena during play",
+        "Intentional ramming or flipping of opponent bots is prohibited",
+        "Ball-handling attachments (scoops, dribblers) must not trap the ball for more than 3 seconds"
       ],
       "specsRequirements": [
-        "Max 6S LiPo (25.2V)",
-        "Mechanical master switch easily accessible on rear hull",
-        "Weapon lock safety pins strictly enforced outside pit cage"
+        "RC-controlled drivetrain with agile maneuverability",
+        "Maximum dimensions: 40cm x 40cm x 30cm per bot"
       ],
-      "bannerUrl": "/events/tt-2.jpg",
+      "bannerUrl": "/events/techfest/Robo-soccer-0.jpeg",
       "images": [
-        "/events/tt-2.jpg"
+        "/events/techfest/Robo-soccer-0.jpeg",
+        "/events/techfest/Robo-soccer-1.jpeg",
+        "/events/techfest/Robo-soccer-2.jpeg"
       ]
     },
     {
-      "id": "tt-lfr-pro",
+      "id": "tt-turbulence",
       "fest": "TECHTIX",
-      "title": "VELOCITY-LINE: High-Speed Autonomous LFR",
-      "tagline": "PID Micro-Controller Racing on High-Traction Hairpins",
+      "title": "Turbulence",
+      "tagline": "Timed obstacle-course race testing stability and grip over raw speed",
       "category": "Autonomous Track",
-      "arenaOrTrack": "Modular 30mm White Line on Non-Reflective Black Matte Polymer with 90° Acute Hairpins, Inverted Loops, and Speed Gaps",
-      "prizePool": "₹25,000+",
+      "arenaOrTrack": "~15m uneven track with bumps, ramps, and narrow turns",
+      "prizePool": "₹18,000+",
       "teamSize": "1–3 Members",
-      "duration": "3 Time-Trial Runs (Best lap counts)",
-      "description": "Ultra-fast optical sensor micro-mouse rovers navigating high-speed tracks with acute angled hairpins and dead-reckoning bridge hops.",
+      "duration": "Best of 3 Timed Runs",
+      "description": "A timed obstacle-course race emphasizing stability and grip over raw speed. Bots must navigate an uneven track (historically ~15 meters long with bumps, ramps, and narrow turns) while minimizing topples, as each fall or manual reset adds a time penalty.",
       "rulesHighlights": [
-        "Completely autonomous; zero teleoperation or wireless control during active run",
-        "Time penalized (+5s) for track skips or manual recalibrations",
-        "Micro-fans for downward vacuum downforce permitted"
+        "Track is approximately 15 meters long with bumps, ramps, and narrow turns",
+        "Each fall or manual reset adds a time penalty to the final run",
+        "Fastest valid run time wins; penalties applied for missed checkpoints"
       ],
       "specsRequirements": [
-        "Max dimensions: 250 x 250 mm footprint",
-        "Max operating voltage: 12.6V (3S LiPo)",
-        "Onboard optical array: minimum 8 phototransistors recommended"
+        "High-traction wheels or treads for uneven terrain",
+        "Low center of gravity to minimize toppling"
       ],
-      "bannerUrl": "/events/tt-6.jpeg",
+      "bannerUrl": "/events/techfest/Turbulence-0.jpeg",
       "images": [
-        "/events/tt-6.jpeg"
+        "/events/techfest/Turbulence-0.jpeg",
+        "/events/techfest/Turbulence-1.jpeg",
+        "/events/techfest/Turbulence-2.jpeg",
+        "/events/techfest/Turbulence-3.jpeg"
+      ]
+    },
+    {
+      "id": "tt-wrestlemania",
+      "fest": "TECHTIX",
+      "title": "WrestleMania",
+      "tagline": "Bot wrestling showdown to push, flip, or immobilize the opponent",
+      "category": "Combat Mechatronics",
+      "arenaOrTrack": "Enclosed combat arena with padded walls",
+      "prizePool": "₹30,000+",
+      "teamSize": "2–4 Members",
+      "duration": "3-Minute Knockout Rounds",
+      "description": "A physical showdown where bots lock horns in an arena to push, flip, or immobilize the opposing machine. High-torque motors, low centers of gravity, and sturdy wedges or armor are key to surviving knockouts.",
+      "rulesHighlights": [
+        "Objective: push, flip, or immobilize the opposing bot within the round time",
+        "High-torque motors and low center of gravity recommended",
+        "Wedges or armor must not have sharp or protruding weapons",
+        "Match ends by immobilization, flip-out, or judges’ decision"
+      ],
+      "specsRequirements": [
+        "High-torque drive motors",
+        "Sturdy wedge or armor plating",
+        "No sharp or projectile weapons allowed"
+      ],
+      "bannerUrl": "/events/techfest/Wrestlemania-0.jpg",
+      "images": [
+        "/events/techfest/Wrestlemania-0.jpg",
+        "/events/techfest/Wrestlemania-1.jpg"
+      ]
+    },
+    {
+      "id": "tt-water-race",
+      "fest": "TECHTIX",
+      "title": "Water Race",
+      "tagline": "Aquatic time-trial through waves, whirlpools, and floating barriers",
+      "category": "Aquatic Robotics",
+      "arenaOrTrack": "Custom water tank with waves, whirlpools, and floating barriers",
+      "prizePool": "₹22,000+",
+      "teamSize": "2–4 Members",
+      "duration": "Single Timed Trial",
+      "description": "An aquatic time-trial inside a custom water tank filled with waves, whirlpools, and floating barriers. Teams build waterproofed RC boats using thrusters or propellers to clear the maze in the shortest time.",
+      "rulesHighlights": [
+        "Boats must be fully waterproofed with sealed electronics",
+        "Propulsion via thrusters or propellers only",
+        "Course must be cleared without missing any checkpoint",
+        "Fastest completion time wins"
+      ],
+      "specsRequirements": [
+        "Waterproofed hull and sealed electronics",
+        "Thruster or propeller propulsion system",
+        "Maximum dimensions: 50cm x 30cm x 25cm"
+      ],
+      "bannerUrl": "/events/techfest/Water-Race-0.jpg",
+      "images": [
+        "/events/techfest/Water-Race-0.jpg",
+        "/events/techfest/Water-Race-1.png"
       ]
     },
     {

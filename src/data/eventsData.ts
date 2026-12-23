@@ -3,7 +3,7 @@ import { EventPhoto } from '../types';
 export const DEFAULT_TECHFEST_PHOTOS: EventPhoto[] = [
   {
     id: 'tt-1',
-    title: 'Robo-Soccer Agility Match',
+    title: 'Robo-Soccer',
     category: 'Arena Combat & Sport',
     imageUrl: '/events/tt-1.jpg',
     description: 'High-torque differential drive robots battling for ball possession on the stadium pitch.',
