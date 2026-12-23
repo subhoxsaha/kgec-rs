@@ -81,10 +81,9 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ member, index }) => {
         {/* TOP: Role / Post (Plain clean text without shadow) */}
         <div className="absolute inset-x-0 top-0 p-3 sm:p-3.5 z-10 flex items-start justify-start">
           <p
-            className="text-[11px] sm:text-xs font-semibold text-white tracking-tight flex items-center gap-1 leading-none select-none"
+            className="text-[11px] sm:text-xs font-semibold text-white tracking-tight inline-block px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-sm leading-none select-none"
             title={roleString}
           >
-            <span className="text-white font-bold opacity-90">|</span>
             <span>{shortRole}</span>
           </p>
         </div>
