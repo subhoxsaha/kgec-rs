@@ -237,6 +237,7 @@ export const TechtixZyroPage: React.FC<TechtixZyroPageProps> = ({ onBack }) => {
   const { isDark, toggleTheme } = useTheme();
 
   const eventsList = festEvents && festEvents.length > 0 ? festEvents : TECHTIX_ZYRO_EVENTS;
+  const staticZyroTracks = TECHTIX_ZYRO_EVENTS.filter((e) => e.fest === 'ZYRO');
 
   const [activeNav, setActiveNav] = useState<'all' | 'techtix' | 'zyro' | 'workshops' | 'gallery'>('all');
   const [selectedTechtixId, setSelectedTechtixId] = useState<string>(eventsList[0]?.id || 'tt-robowars-heavy');
@@ -257,7 +258,21 @@ export const TechtixZyroPage: React.FC<TechtixZyroPageProps> = ({ onBack }) => {
     (isDark ? DEFAULT_KRS_LOGO_DARK : DEFAULT_KRS_LOGO_LIGHT);
 
   const techtixEvents = eventsList.filter((e) => e.fest === 'TECHTIX');
-  const zyroEvents = eventsList.filter((e) => e.fest === 'ZYRO');
+  const contextZyroEvents = eventsList.filter((e) => e.fest === 'ZYRO');
+  // Always render all 4 Zyro tracks; supplement from static data if context is incomplete
+  const zyroEventsRaw =
+    contextZyroEvents.length >= staticZyroTracks.length
+      ? contextZyroEvents
+      : [
+          ...staticZyroTracks,
+          ...contextZyroEvents.filter((cz) => !staticZyroTracks.some((sz) => sz.id === cz.id)),
+        ];
+  // Restrict to the canonical Zyro track ids and de-duplicate by id so a track
+  // never renders twice (e.g. duplicate CMS/festEvents entries)
+  const zyroIdSet = new Set(staticZyroTracks.map((e) => e.id));
+  const zyroEvents = Array.from(
+    new Map(zyroEventsRaw.filter((e) => zyroIdSet.has(e.id)).map((e) => [e.id, e])).values(),
+  );
   const workshopEvents = eventsList.filter((e) => e.fest === 'WORKSHOP');
 
   const currentTechtixIndex = techtixEvents.findIndex((e) => e.id === selectedTechtixId);

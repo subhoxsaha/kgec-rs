@@ -143,7 +143,6 @@ export const ProjectsEditor: React.FC = () => {
     const q = searchQuery.toLowerCase();
     return (
       p.name.toLowerCase().includes(q) ||
-      p.codename.toLowerCase().includes(q) ||
       p.category.toLowerCase().includes(q) ||
       p.status.toLowerCase().includes(q)
     );

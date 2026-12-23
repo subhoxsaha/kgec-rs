@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Zap, Activity, Bot } from 'lucide-react';
+import { Zap, Activity, Bot, Leaf, Shield, Droplets, Monitor, Smartphone, Lightbulb, Sun } from 'lucide-react';
 import type { FestEvent } from '../data/techtixZyroEventsData';
 
 export interface PhaseItem {
@@ -19,32 +19,64 @@ interface ZyroSectionProps {
 }
 
 /**
- * Concise Track Passages for Card Backs (Less detailed, crisp, fits square cards on all viewports)
+ * Per-Zyro-Track Config: code, short title, mission passage, and icon for each challenge track.
  */
-const TRACK_PASSAGES: Record<string, { code: string; title: string; passage: string }> = {
-  agv: {
-    code: 'TRACK 01 // AGV',
-    title: 'Autonomous Navigation',
+const ZYRO_TRACK_CONFIG: Record<string, { code: string; title: string; shortTitle: string; passage: string; icon: React.FC }> = {
+  'zyro-green-energy': {
+    code: 'ZYRO 01 // GREEN',
+    title: 'Green Energy Automation',
+    shortTitle: 'Green Energy',
     passage:
-      'Build dual-drive rovers with ROS2 and 360° LiDAR to autonomously map, compute optimal paths, and navigate unknown arenas without teleoperation.',
+      'Smart power management grids & autonomous renewable-energy robotics for a zero-carbon future.',
+    icon: Leaf,
   },
-  bionics: {
-    code: 'TRACK 02 // BIONICS',
-    title: 'Assistive Mechatronics',
+  'zyro-public-infra': {
+    code: 'ZYRO 02 // INFRA',
+    title: 'Public Infrastructure',
+    shortTitle: 'Public Infra',
     passage:
-      'Engineer 3D-printed bionic limbs controlled through real-time EMG bio-signals and adaptive multi-finger tendon actuation for tactile dexterity.',
+      'Autonomous robotics & smart IoT arrays that modernize roads, transit & smart-city infrastructure.',
+    icon: Shield,
   },
-  uav: {
-    code: 'TRACK 03 // UAV',
-    title: 'Aerial Reconnaissance',
+  'zyro-climate-tech': {
+    code: 'ZYRO 03 // CLIMATE',
+    title: 'Climate Tech',
+    shortTitle: 'Climate Tech',
     passage:
-      'Deploy autonomous quadcopters with onboard optical flow and thermal cameras for GPS-denied indoor search, hazard detection, and live telemetry.',
+      'Precision systems for pollution tracking, autonomous waste sorting & ecosystem protection.',
+    icon: Droplets,
   },
-  industrial: {
-    code: 'TRACK 04 // ROBOTICS',
-    title: 'Industrial Manipulation',
+  'zyro-sustainable-dev': {
+    code: 'ZYRO 04 // SUSTAIN',
+    title: 'Sustainable Development',
+    shortTitle: 'Sustainable Dev',
     passage:
-      'Design 6-DOF robotic arms with edge-AI computer vision for real-time defect sorting, closed-loop servo feedback, and kinematic conveyor pick-and-place.',
+      'Closed-loop recycling & robotic automation that reduce industrial carbon footprints.',
+    icon: Monitor,
+  },
+  'zyro-smart-agriculture': {
+    code: 'ZYRO 05 // AGRI',
+    title: 'Smart Agriculture',
+    shortTitle: 'Smart Agri',
+    passage:
+      'Autonomous drone monitoring & robotic harvesting for precision farming & yield maximization.',
+    icon: Sun,
+  },
+  'zyro-smart-healthcare': {
+    code: 'ZYRO 06 // HEALTH',
+    title: 'Smart Healthcare',
+    shortTitle: 'Smart Health',
+    passage:
+      'Robotics for surgical assistance, wearables & automated diagnostics that scale healthcare.',
+    icon: Smartphone,
+  },
+  'zyro-open-innovation': {
+    code: 'ZYRO 07 // OPEN',
+    title: 'Open Innovation',
+    shortTitle: 'Open Innovation',
+    passage:
+      'Unconstrained creative robotics solutions addressing any complex real-world problem.',
+    icon: Lightbulb,
   },
 };
 
@@ -235,10 +267,9 @@ const PixelCanvasTransition: React.FC<PixelCanvasProps> = ({ isRevealing, onAnim
  */
 interface TrackRevealCardProps {
   track: FestEvent;
-  customPassages?: Record<string, { code: string; title: string; passage: string }>;
 }
 
-const MinimalRevealCard: React.FC<TrackRevealCardProps> = ({ track, customPassages }) => {
+const MinimalRevealCard: React.FC<TrackRevealCardProps> = ({ track }) => {
   const [isRevealed, setIsRevealed] = useState<boolean>(false);
   const [isPixelating, setIsPixelating] = useState<boolean>(false);
 
@@ -248,43 +279,15 @@ const MinimalRevealCard: React.FC<TrackRevealCardProps> = ({ track, customPassag
     setIsRevealed((prev) => !prev);
   };
 
-  const trackKey = useMemo(() => {
-    if (track.id.includes('mobility') || track.id.includes('agv')) return 'agv';
-    if (track.id.includes('biomedical') || track.id.includes('bionics')) return 'bionics';
-    if (track.id.includes('disaster') || track.id.includes('uav')) return 'uav';
-    return 'industrial';
-  }, [track.id]);
+  const trackConfig = useMemo(() => ZYRO_TRACK_CONFIG[track.id] || ZYRO_TRACK_CONFIG['zyro-green-energy'], [track.id]);
 
-  const passagesSource = customPassages || TRACK_PASSAGES;
-  const passageData = passagesSource[trackKey] || TRACK_PASSAGES[trackKey] || TRACK_PASSAGES.agv;
+  const renderMinimalSvg = () => (
+    <div className="text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.5)] transition-all duration-300 group-hover:brightness-110 group-hover:drop-shadow-[0_0_14px_rgba(52,211,153,0.9)]">
+      <trackConfig.icon />
+    </div>
+  );
 
-  const renderMinimalSvg = () => {
-    switch (trackKey) {
-      case 'agv':
-        return <AgvIconSvg />;
-      case 'bionics':
-        return <HeartPulseIconSvg />;
-      case 'uav':
-        return <DroneIconSvg />;
-      case 'industrial':
-      default:
-        return <RoboticArmIconSvg />;
-    }
-  };
-
-  const getShortTitle = () => {
-    switch (trackKey) {
-      case 'agv':
-        return 'Autonomous AGV';
-      case 'bionics':
-        return 'Assistive Bionics';
-      case 'uav':
-        return 'Disaster UAV';
-      case 'industrial':
-      default:
-        return 'Industrial AI';
-    }
-  };
+  const getShortTitle = () => trackConfig.shortTitle;
 
   return (
     <div
@@ -328,7 +331,7 @@ const MinimalRevealCard: React.FC<TrackRevealCardProps> = ({ track, customPassag
           {/* Top Code */}
           <div className="relative z-10 flex items-center justify-between">
             <span className="text-[9px] sm:text-[10px] font-mono font-semibold text-emerald-400 tracking-wider">
-              {passageData.code}
+              {trackConfig.code}
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
           </div>
@@ -336,13 +339,13 @@ const MinimalRevealCard: React.FC<TrackRevealCardProps> = ({ track, customPassag
           {/* Middle: Track-Related Small Passage */}
           <div className="relative z-10 my-auto py-0.5">
             <p className="text-[10.5px] sm:text-[11.5px] text-white/95 leading-relaxed font-normal">
-              {passageData.passage}
+              {trackConfig.passage}
             </p>
           </div>
 
           {/* Bottom Footnote */}
           <div className="relative z-10 flex items-center justify-between text-[9px] font-mono text-emerald-400/80 pt-1 border-t border-emerald-500/15">
-            <span className="truncate">{passageData.title}</span>
+            <span className="truncate">{trackConfig.title}</span>
             <span className="text-[8px] text-emerald-400/70 font-mono">flip ↻</span>
           </div>
         </div>
@@ -362,8 +365,8 @@ export const ZyroSection: React.FC<ZyroSectionProps> = ({ zyroEvents, phases, tr
   const stepRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const isTickingRef = useRef<boolean>(false);
 
-  // 4 Tracks for 4 square cards
-  const fourTracks = useMemo(() => zyroEvents.slice(0, 4), [zyroEvents]);
+  // All Zyro tracks rendered as square cards (grid wraps automatically)
+  const allTracks = useMemo(() => zyroEvents, [zyroEvents]);
 
   // Combined phases with concise single-sentence AI directives
   const enrichedPhases = useMemo(() => {
@@ -455,13 +458,12 @@ export const ZyroSection: React.FC<ZyroSectionProps> = ({ zyroEvents, phases, tr
           </span>
         </div>
 
-        {/* 4 Square Cards Grid: 2 cols on mobile, 4 cols on tablet & desktop */}
+        {/* Challenge Tracks Grid: 2 cols mobile, 4 cols tablet/desktop, wraps to fit all tracks */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-          {fourTracks.map((track) => (
+          {allTracks.map((track) => (
             <MinimalRevealCard
               key={track.id}
               track={track}
-              customPassages={trackPassages}
             />
           ))}
         </div>
