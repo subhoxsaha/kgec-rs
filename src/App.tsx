@@ -13,6 +13,7 @@ import { OverviewSection } from './components/OverviewSection';
 import { ProjectsShowcaseSection } from './components/ProjectsShowcaseSection';
 import { TechfestEventsSection } from './components/TechfestEventsSection';
 import { TeamDirectorySection } from './components/TeamDirectorySection';
+import { HallOfFameSection } from './components/HallOfFameSection';
 import { RoadmapGratitudeSection } from './components/RoadmapGratitudeSection';
 import { BackdoorLoginModal } from './components/BackdoorLoginModal';
 import { ContentEditorDrawer } from './components/ContentEditorDrawer';
@@ -122,6 +123,7 @@ function MainContent() {
         <ProjectsShowcaseSection />
         <TechfestEventsSection onExploreMore={handleNavigateToEvents} />
         <TeamDirectorySection />
+        <HallOfFameSection />
         <RoadmapGratitudeSection />
       </main>
 

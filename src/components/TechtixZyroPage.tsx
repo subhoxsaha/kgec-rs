@@ -284,7 +284,7 @@ export const TechtixZyroPage: React.FC<TechtixZyroPageProps> = ({ onBack }) => {
   const zyroEvents = Array.from(
     new Map(zyroEventsRaw.filter((e) => zyroIdSet.has(e.id)).map((e) => [e.id, e])).values(),
   );
-  const workshopEvents = eventsList.filter((e) => e.fest === 'WORKSHOP');
+  const workshopEvents = eventsList.filter((e) => e.fest === 'WORKSHOP' && e.category !== 'Achievement');
 
   const currentTechtixIndex = techtixEvents.findIndex((e) => e.id === selectedTechtixId);
   const activeTechtixIdx = currentTechtixIndex >= 0 ? currentTechtixIndex : 0;
@@ -818,53 +818,75 @@ export const TechtixZyroPage: React.FC<TechtixZyroPageProps> = ({ onBack }) => {
         {/* SECTION 3: WORKSHOPS & BOOTCAMPS - SHORTENED                              */}
         {/* ========================================================================= */}
         <section id="workshops-section" className="space-y-3 pt-4 border-t border-[#243324]/10 dark:border-white/10">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold font-mono text-[#243324]/70 dark:text-white/70">
-              <Layers className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>LABORATORY SESSIONS</span>
-            </div>
-            <h2 className="font-display text-xl sm:text-2xl font-normal text-[#1F2B1D] dark:text-[#F4EFE6]">
+          <div className="max-w-full">
+            <h2 className="font-display text-2xl sm:text-3xl font-normal text-[#1F2B1D] dark:text-[#F4EFE6] text-left">
               Hands-On Technical Bootcamps
             </h2>
+            <p className="text-xs sm:text-sm text-[#4A5D44] dark:text-[#CBD7C7] font-light max-w-2xl mt-2">
+              Practical, guided training in Robotics, AI, Electronics, and Automation—bridging the gap between academic curricula and industry-ready technical skills.
+            </p>
           </div>
 
-          <div className="border border-[#243324]/10 dark:border-white/10 rounded-xl overflow-hidden bg-white/70 dark:bg-[#162215]/70 p-3.5 sm:p-4 space-y-3">
+          <div className="grid gap-4 sm:gap-5 lg:gap-6 grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 mt-8">
             {workshopEvents.map((ws) => (
-              <div key={ws.id} className="space-y-2">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <div>
-                    <span className="text-[9px] font-mono uppercase text-emerald-700 dark:text-emerald-400 font-bold">
-                      {ws.category} • {ws.duration}
-                    </span>
-                    <h3 className="text-xs sm:text-sm font-bold text-[#1F2B1D] dark:text-white">
-                      {ws.title}
-                    </h3>
-                  </div>
-                  <span className="text-xs font-mono text-[#243324]/70 dark:text-white/70 px-2 py-0.5 rounded bg-[#243324]/5 dark:bg-white/10 self-start sm:self-auto">
-                    {ws.prizePool}
-                  </span>
-                </div>
+              <div
+                key={ws.id}
+                className="relative overflow-hidden rounded-xl border border-[#243324]/10 dark:border-white/10 bg-white dark:bg-[#1E2E1D] shadow-xs hover:shadow-sm hover:border-emerald-500/40 transition-all duration-300 group"
+              >
+                {/* Top accent strip */}
+                <div className="h-1 w-full bg-emerald-500/20 dark:bg-emerald-500/10" />
 
-                <p className="text-xs text-[#4A5D44] dark:text-[#CBD7C7] font-light leading-relaxed">
-                  {ws.description}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  <div className="p-2 rounded bg-[#243324]/5 dark:bg-white/5 border border-[#243324]/10 dark:border-white/10">
-                    <span className="text-[9px] font-mono uppercase text-emerald-700 dark:text-emerald-400 font-semibold block">
-                      Curriculum:
-                    </span>
-                    <span className="text-[11px] text-[#243324]/85 dark:text-white/85">
-                      {ws.rulesHighlights.join(' • ')}
+                <div className="p-4 sm:p-5">
+                  <div className="flex items-start justify-between gap-2 mb-3">
+                    <div className="flex items-center gap-1.5">
+                      <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[9px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 dark:bg-emerald-900/20 border border-emerald-500/20 dark:border-emerald-800/30">
+                        {ws.category}
+                      </span>
+                    </div>
+                    <span className="text-[9px] font-mono text-[#243324]/50 dark:text-white/30 font-bold uppercase tracking-wider">
+                      {ws.duration}
                     </span>
                   </div>
-                  <div className="p-2 rounded bg-[#243324]/5 dark:bg-white/5 border border-[#243324]/10 dark:border-white/10">
-                    <span className="text-[9px] font-mono uppercase text-amber-700 dark:text-amber-400 font-semibold block">
-                      Tooling:
-                    </span>
-                    <span className="text-[11px] text-[#243324]/85 dark:text-white/85">
-                      {ws.specsRequirements.join(' • ')}
-                    </span>
+
+                  <h3 className="font-display text-lg sm:text-xl font-normal text-[#1F2B1D] dark:text-[#F4EFE6] mb-2 leading-tight">
+                    {ws.title}
+                  </h3>
+
+                  <p className="text-sm text-[#4A5D44] dark:text-[#CBD7C7] font-light leading-relaxed mb-4">
+                    {ws.description}
+                  </p>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="p-3 rounded bg-[#243324]/5 dark:bg-white/5 border border-[#243324]/10 dark:border-white/10">
+                      <span className="block text-[9px] font-mono uppercase text-emerald-600 dark:text-emerald-400 font-bold mb-1.5">
+                        Curriculum
+                      </span>
+                      <ul className="text-xs text-[#243324]/70 dark:text-white/60 leading-relaxed space-y-1">
+                        {ws.rulesHighlights.map((hl, i) => (
+                          <li key={i} className="flex items-start gap-1.5">
+                            <span className="text-emerald-500 dark:text-emerald-400 font-bold text-[9px] shrink-0 mt-0.5">•</span>
+                            <span>{hl}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="p-3 rounded bg-[#243324]/5 dark:bg-white/5 border border-[#243324]/10 dark:border-white/10">
+                      <span className="block text-[9px] font-mono uppercase text-amber-600 dark:text-amber-400 font-bold mb-1.5">
+                        Tooling
+                      </span>
+                      <ul className="text-xs text-[#243324]/70 dark:text-white/60 leading-relaxed space-y-1">
+                        {ws.specsRequirements.map((req, i) => (
+                          <li key={i} className="flex items-start gap-1.5">
+                            <span className="text-amber-500 dark:text-amber-400 font-bold text-[9px] shrink-0 mt-0.5">•</span>
+                            <span>{req}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-[#243324]/5 dark:border-white/5 flex items-center justify-between text-[9px] font-mono text-[#243324]/50 dark:text-white/30 font-bold uppercase tracking-wider">
+                    <span>{ws.prizePool}</span>
                   </div>
                 </div>
               </div>
@@ -872,7 +894,6 @@ export const TechtixZyroPage: React.FC<TechtixZyroPageProps> = ({ onBack }) => {
           </div>
         </section>
 
-        {/* ========================================================================= */}
         {/* SECTION 4: UNIFIED GAPLESS ALBUM (GAP-0)                                  */}
         {/* ========================================================================= */}
         <section id="album-section" className="space-y-3 pt-4 border-t border-[#243324]/10 dark:border-white/10">

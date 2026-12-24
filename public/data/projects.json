@@ -309,5 +309,105 @@
                         ],
         "architectureSummary":  "Project DuneRover is built around a modular aluminum extrusion chassis featuring dedicated ventilated housings for electronic components and a custom battery switchover circuit for continuous power redundancy. Locomotion is handled by a six-wheel differential drive mounted on a passive Rocker-Bogie suspension for uneven terrain stability. Onboard autonomy pairs a mast-mounted Depth CAM with efficient algorithm selection and closed-loop feedback control, while a multi-DOF manipulator arm enables object retrieval and manipulation tasks.",
         "iconName":  "Compass"
+    },
+    {
+        "id":  "iroc-2025-Quadcopter",
+        "name":  "IROC 2025 : Quadcopter Project",
+        "creator":  "KGEC Robotics Society Flagship Aerial Team",
+        "codename":  "Project Quadcopter",
+        "tagline":  "Autonomous aerial vehicle with stereo vision terrain mapping, VTOL takeoff, safe landing detection, and emergency backup power system",
+        "imageUrl":  "/projects/quadcopter.png",
+        "images": [
+        "/projects/quadcopter-alt.png"
+    ],
+
+        "imageAlt":  "IROC 2025 Project Quadcopter autonomous aerial vehicle with stereo cameras and VTOL capability",
+        "annotationImageUrl":  "/projects/quadcopter.png",
+        "partAnnotations":  [
+                    {
+                        "id":  "stereo-cameras",
+                        "label":  "Stereo Cameras",
+                        "description":  "Dual-camera system for depth perception and real-time terrain mapping.",
+                        "targetX":  30,
+                        "targetY":  30,
+                        "labelX":  20,
+                        "labelY":  15
+                    },
+                    {
+                        "id":  "autonomous-flight",
+                        "label":  "Autonomous Flight",
+                        "description":  "Pre-programmed mission execution with independent waypoint navigation.",
+                        "targetX":  45,
+                        "targetY":  25,
+                        "labelX":  55,
+                        "labelY":  10
+                    },
+                    {
+                        "id":  "vtol-system",
+                        "label":  "VTOL Takeoff",
+                        "description":  "Stable vertical takeoff and landing capability for confined spaces.",
+                        "targetX":  60,
+                        "targetY":  40,
+                        "labelX":  70,
+                        "labelY":  25
+                    },
+                    {
+                        "id":  "safe-landing",
+                        "label":  "Safe Landing Detection",
+                        "description":  "Autonomous identification of safe landing zones in real time.",
+                        "targetX":  50,
+                        "targetY":  60,
+                        "labelX":  35,
+                        "labelY":  70
+                    },
+                    {
+                        "id":  "backup-power",
+                        "label":  "Backup Power System",
+                        "description":  "Auxiliary battery with automatic switchover circuit for emergency power redundancy.",
+                        "targetX":  75,
+                        "targetY":  55,
+                        "labelX":  85,
+                        "labelY":  45
+                    },
+                    {
+                        "id":  "emergency-system",
+                        "label":  "Emergency System",
+                        "description":  "Custom responses for low battery, high wind, and other in-flight emergencies.",
+                        "targetX":  40,
+                        "targetY":  70,
+                        "labelX":  20,
+                        "labelY":  80
+                    }
+                ],
+        "wingId":  "autonomous-ai",
+        "wingName":  "Autonomous Systems & Computer Vision",
+        "category":  "Flagship Group Project (IROC 2025)",
+        "weightClass":  "Lightweight Aerial Class",
+        "status":  "Flagship Prototype",
+        "podiumsCount":  0,
+        "featuredAward":  "IROC 2025 Flagship Club Group Project",
+        "isFlagship":  true,
+        "projectScale":  "Flagship Group Project",
+        "description":  "Aerospace-grade autonomous aerial vehicle engineered for IROC 2025. Project ANAV features autonomous flight with pre-programmed mission planning, stereo cameras for depth imaging and real-time terrain mapping, VTOL (vertical takeoff and landing) capability, safe landing detection for autonomous touchdown zone selection, an emergency response system for low battery and high wind conditions, and a backup power system with an auxiliary battery and automatic switchover circuit.",
+        "specs":  {
+                      "dimensions":  "400 × 400 × 180 mm (frame diagonal)",
+                      "weight":  "2.1 kg",
+                      "speed":  "12 m/s max horizontal",
+                      "power":  "Primary 6S 5000mAh LiPo + Auxiliary backup battery with automatic switchover circuit",
+                      "controller":  "Autonomous Flight Computer + Stereo Vision Processing Unit",
+                      "actuatorsOrWeapon":  "4x VTOL Brushless Motors + 4x ESCs + Stereo Camera Pair",
+                      "chassisMaterial":  "Carbon-fiber composite frame with vibration-damped sensor mounts"
+                  },
+        "keyFeatures":  [
+                            "Autonomous Flight: Flies independently using a pre-programmed mission plan",
+                            "Stereo Cameras: Dual-camera system for depth perception and real-time terrain mapping",
+                            "Terrain Mapping: Scans ground and builds real-time 3D maps during flight",
+                            "Safe Landing Detection: Automatically identifies and selects safe landing zones",
+                            "Vertical Takeoff: Stable VTOL capability for confined-space operations",
+                            "Emergency System: Custom responses for low battery, high wind, and in-flight emergencies",
+                            "Backup Power: Auxiliary battery with automatic switchover circuit for power redundancy"
+                        ],
+        "architectureSummary":  "Project ANAV is built around a carbon-fiber composite frame optimized for VTOL operations. The autonomous flight stack executes pre-programmed mission plans without pilot intervention. A stereo camera pair provides depth perception for real-time terrain mapping and safe landing zone detection. VTOL-capable brushless motors enable stable vertical takeoff and landing. An emergency system monitors battery level, wind speed, and flight stability, triggering custom responses for low battery or high wind conditions. The backup power system includes an auxiliary battery with an automatic switchover circuit to maintain power during primary battery failure.",
+        "iconName":  "Bot"
     }
 ]

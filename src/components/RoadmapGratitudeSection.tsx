@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Bot, Compass, MapPin } from 'lucide-react';
+import { ArrowUp, Bot, Compass, Facebook, Instagram, Linkedin, MapPin, Youtube } from 'lucide-react';
 import { useReportData } from '../context/ReportDataContext';
 import { useTheme } from '../context/ThemeContext';
 import { ThemedLogo } from './ThemedLogo';
@@ -55,6 +55,46 @@ export const RoadmapGratitudeSection: React.FC = () => {
               practical engineering, competitive mechatronics, and STEM education since{' '}
               {metadata.establishedYear || '2012'}.
             </p>
+
+            {/* Social Media Links */}
+            <div className="flex gap-3 mt-3">
+              <a
+                href="https://youtube.com/@kgec-roboticssociety4850?si=UYap3kRySWGKhSKk"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="w-8 h-8 rounded-full flex items-center justify-center bg-[#243324] dark:bg-[#F4EFE6] text-[#FBF9F5] dark:text-[#131D12] hover:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors"
+              >
+                <Youtube className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.linkedin.com/company/kgecroboticssociety"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="w-8 h-8 rounded-full flex items-center justify-center bg-[#243324] dark:bg-[#F4EFE6] text-[#FBF9F5] dark:text-[#131D12] hover:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.facebook.com/kgecrs"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="w-8 h-8 rounded-full flex items-center justify-center bg-[#243324] dark:bg-[#F4EFE6] text-[#FBF9F5] dark:text-[#131D12] hover:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors"
+              >
+                <Facebook className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.instagram.com/kgec_rs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-8 h-8 rounded-full flex items-center justify-center bg-[#243324] dark:bg-[#F4EFE6] text-[#FBF9F5] dark:text-[#131D12] hover:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
           {/* Technical Fleet & Domains */}

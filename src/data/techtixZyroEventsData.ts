@@ -477,4 +477,123 @@ export const TECHTIX_ZYRO_EVENTS: FestEvent[] = [
       'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80',
     ],
   },
+
+  {
+    id: 'ws-achievement-connexion25',
+    fest: 'WORKSHOP',
+    title: 'CONNEXION\'25: Top 10',
+    tagline: 'Remote Patient Monitoring System | Team TechMed',
+    category: 'Achievement',
+    arenaOrTrack: 'Healthcare & Remote Monitoring',
+    prizePool: "People's Choice Recognition",
+    teamSize: 'Team TechMed',
+    duration: "CONNEXION'25",
+    description:
+      'An end-to-end healthcare system that received People\'s Choice recognition and was certified by the evaluation panels, including the Health Department, as the most impactful healthcare-focused solution. An ESP32-based wearable tracks heart rate, SpO\u2082, ECG and temperature. Firebase securely stores data in individual patient profiles. A mobile app shows live readings, history and graphs. AI/ML classifies health status as Normal, Abnormal or Critical.',
+    rulesHighlights: [
+      'ESP32-based wearable tracks heart rate, SpO\u2082, ECG and temperature',
+      'Firebase securely stores data in individual patient profiles',
+      'Mobile app shows live readings, history and graphs',
+      'AI/ML classifies health status as Normal, Abnormal or Critical',
+    ],
+    specsRequirements: [
+      'Presentation',
+      'Working Video',
+    ],
+    bannerUrl: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1551085807-bb896687732f?auto=format&fit=crop&w=800&q=80',
+    ],
+  },
+
+  {
+    id: 'ws-achievement-innovexa25',
+    fest: 'WORKSHOP',
+    title: 'INNOVEXA\'25: Winner',
+    tagline: 'Border Drone Surveillance',
+    category: 'Achievement',
+    arenaOrTrack: 'Border Security & Aerial Surveillance',
+    prizePool: 'Winner Trophy',
+    teamSize: 'Team',
+    duration: "INNOVEXA'25",
+    description:
+      'A drone-based system designed to monitor border areas and help security teams spot suspicious activity early, using live video, GPS tracking, computer vision and instant alerts.',
+    rulesHighlights: [
+      'Drone-based system for border area monitoring',
+      'Live video, GPS tracking, computer vision and instant alerts',
+      'Helps security teams spot suspicious activity early',
+    ],
+    specsRequirements: [
+      'Drone hardware with live video streaming',
+      'GPS tracking and computer vision modules',
+      'Instant alert system',
+    ],
+    bannerUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80',
+    ],
+  },
+
+  {
+    id: 'ws-achievement-tekathon25',
+    fest: 'WORKSHOP',
+    title: 'TEKATHON\'25: Winner',
+    tagline: 'Inferno Eye: Drone-Assisted Fire Detection and Emergency Response',
+    category: 'Achievement',
+    arenaOrTrack: 'Fire Detection & Emergency Response',
+    prizePool: 'Winner Trophy',
+    teamSize: 'Team',
+    duration: "TEKATHON'25",
+    description:
+      'Sensors collect environmental data, and a CNN-based model verifies fire or smoke. An ESP camera streams live drone footage, while GPS tracks its location. A web platform delivers verified alerts and shows nearby response locations.',
+    rulesHighlights: [
+      'Sensors collect environmental data',
+      'CNN-based model verifies fire or smoke',
+      'ESP camera streams live drone footage',
+      'GPS tracks location and web platform delivers verified alerts',
+    ],
+    specsRequirements: [
+      'Environmental sensors',
+      'CNN-based fire/smoke detection model',
+      'ESP camera for live drone footage streaming',
+      'GPS and web alert platform',
+    ],
+    bannerUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
+    ],
+  },
+
+  {
+    id: 'ws-achievement-srijan26',
+    fest: 'WORKSHOP',
+    title: 'IoT Bidwars, SRIJAN 2026: 2nd Position',
+    tagline: 'Cost-Optimised Logic Design and PIR Motion Detection | Team Tech Titans',
+    category: 'Achievement',
+    arenaOrTrack: 'Jadavpur University Techno-Management Fest',
+    prizePool: '2nd Position Trophy',
+    teamSize: 'Team Tech Titans',
+    duration: 'SRIJAN 2026',
+    description:
+      'At Jadavpur University\'s techno-management fest, the team designed the required logic circuit at the lowest cost and built a PIR-based motion detector, strengthening skills in hardware integration, sensor interfacing and problem-solving under pressure.',
+    rulesHighlights: [
+      'Logic circuit designed at the lowest cost',
+      'PIR-based motion detector built',
+      'Hardware integration and sensor interfacing',
+      'Problem-solving under pressure',
+    ],
+    specsRequirements: [
+      'Low-cost logic design',
+      'PIR motion detection hardware',
+      'Hardware integration skills',
+    ],
+    bannerUrl: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1551085807-bb896687732f?auto=format&fit=crop&w=800&q=80',
+    ],
+  },
 ];

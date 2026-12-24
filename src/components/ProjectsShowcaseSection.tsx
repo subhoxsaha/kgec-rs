@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, type Variants } from 'motion/react';
 import {
   Award,
@@ -16,7 +16,7 @@ import { FLAGSHIP_PROJECTS } from '../data/projectsData';
 import { BotProject } from '../types';
 import { useReportData } from '../context/ReportDataContext';
 import { getProjectImageCandidates } from '../utils/teamUtils';
-import { InteractivePartSpecs } from './InteractivePartSpecs'; 
+import { InteractivePartSpecs } from './InteractivePartSpecs';
 import { OptimizedImage, prewarmImages } from './common/OptimizedImage';
 
 const DEFAULT_BOT_FALLBACK =
@@ -75,15 +75,15 @@ const BotCardImage: React.FC<{ bot: BotProject; autoToggle?: boolean }> = ({
 
   const fadeVariants: Variants = {
     hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { duration: 0.6, ease: "easeInOut" as const } },
+    show: { opacity: 1, transition: { duration: 0.6, ease: 'easeInOut' as const } },
   };
 
   return (
     <div className="relative w-full h-full">
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={activeIdx}
-          initial={false}
+          initial="hidden"
           animate="show"
           exit="hidden"
           variants={fadeVariants}
@@ -92,7 +92,7 @@ const BotCardImage: React.FC<{ bot: BotProject; autoToggle?: boolean }> = ({
           <OptimizedImage
             src={candidates[0]}
             candidates={candidates}
-            fallbackSrc={currentUrl || DEFAULT_BOT_FALLBACK}
+            fallbackSrc={DEFAULT_BOT_FALLBACK}
             alt={bot.imageAlt || bot.name}
             loading="lazy"
             className="w-full h-full object-cover object-center group-hover:scale-106 transition-transform duration-700 ease-out"
@@ -127,25 +127,29 @@ export const ProjectsShowcaseSection: React.FC = () => {
   } | null>(null);
 
   useEffect(() => {
-    if (!lightboxState) return;
+    if (!lightboxState && !selectedProject) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setLightboxState(null);
-      } else if (e.key === 'ArrowRight' && lightboxState.images.length > 1) {
-        setLightboxState((prev) =>
-          prev ? { ...prev, index: (prev.index + 1) % prev.images.length } : null
-        );
-      } else if (e.key === 'ArrowLeft' && lightboxState.images.length > 1) {
-        setLightboxState((prev) =>
-          prev
-            ? { ...prev, index: (prev.index - 1 + prev.images.length) % prev.images.length }
-            : null
-        );
+      if (lightboxState) {
+        if (e.key === 'Escape') {
+          setLightboxState(null);
+        } else if (e.key === 'ArrowRight' && lightboxState.images.length > 1) {
+          setLightboxState((prev) =>
+            prev ? { ...prev, index: (prev.index + 1) % prev.images.length } : null
+          );
+        } else if (e.key === 'ArrowLeft' && lightboxState.images.length > 1) {
+          setLightboxState((prev) =>
+            prev
+              ? { ...prev, index: (prev.index - 1 + prev.images.length) % prev.images.length }
+              : null
+          );
+        }
+      } else if (selectedProject && e.key === 'Escape') {
+        setSelectedProject(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxState]);
+  }, [lightboxState, selectedProject]);
 
   const openFullSizeImage = (e: React.MouseEvent<HTMLElement>, bot: BotProject) => {
     e.stopPropagation();
@@ -164,7 +168,9 @@ export const ProjectsShowcaseSection: React.FC = () => {
   // Pre-warm project images in background
   useEffect(() => {
     if (projects && projects.length > 0) {
-      const urls = projects.map((p) => getProjectImageCandidates(p.id, p.imageUrl)[0]).filter(Boolean);
+      const urls = projects
+        .map((p) => getProjectImageCandidates(p.id, p.imageUrl)[0])
+        .filter(Boolean);
       prewarmImages(urls);
     }
   }, [projects]);
@@ -200,11 +206,18 @@ export const ProjectsShowcaseSection: React.FC = () => {
   const regularProjects = projects.filter((p) => !p.isFlagship);
   const carouselProjects = regularProjects.length > 0 ? regularProjects : projects;
 
-  // Carousel State
+  // Carousel State (small cards)
   const [activeProjectIndex, setActiveProjectIndex] = useState<number>(0);
   const [slideDirection, setSlideDirection] = useState<'left' | 'right'>('right');
 
   const totalProjects = carouselProjects.length;
+  const safeProjectIndex = totalProjects > 0 ? activeProjectIndex % totalProjects : 0;
+
+  useEffect(() => {
+    if (totalProjects > 0 && activeProjectIndex >= totalProjects) {
+      setActiveProjectIndex(0);
+    }
+  }, [totalProjects, activeProjectIndex]);
 
   const handlePrev = () => {
     if (totalProjects <= 1) return;
@@ -218,10 +231,53 @@ export const ProjectsShowcaseSection: React.FC = () => {
     setActiveProjectIndex((prev) => (prev < totalProjects - 1 ? prev + 1 : 0));
   };
 
+  // Flagship Carousel State (large cards, one at a time)
+  const [activeFlagshipIndex, setActiveFlagshipIndex] = useState<number>(0);
+  const [flagshipSlideDirection, setFlagshipSlideDirection] = useState<'left' | 'right'>('right');
+
+  const totalFlagships = flagshipProjects.length;
+  const safeFlagshipIndex = totalFlagships > 0 ? activeFlagshipIndex % totalFlagships : 0;
+  const activeFlagship = totalFlagships > 0 ? flagshipProjects[safeFlagshipIndex] : null;
+
+  useEffect(() => {
+    if (totalFlagships > 0 && activeFlagshipIndex >= totalFlagships) {
+      setActiveFlagshipIndex(0);
+    }
+  }, [totalFlagships, activeFlagshipIndex]);
+
+  const handleFlagshipPrev = () => {
+    if (totalFlagships <= 1) return;
+    setFlagshipSlideDirection('left');
+    setActiveFlagshipIndex((prev) => (prev > 0 ? prev - 1 : totalFlagships - 1));
+  };
+
+  const handleFlagshipNext = () => {
+    if (totalFlagships <= 1) return;
+    setFlagshipSlideDirection('right');
+    setActiveFlagshipIndex((prev) => (prev < totalFlagships - 1 ? prev + 1 : 0));
+  };
+
+  // Touch swipe support for flagship carousel (mobile)
+  const flagshipTouchStartX = useRef<number>(0);
+  const flagshipTouchEndX = useRef<number>(0);
+
+  const handleFlagshipTouchStart = (e: React.TouchEvent) => {
+    flagshipTouchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleFlagshipTouchEnd = (e: React.TouchEvent) => {
+    flagshipTouchEndX.current = e.changedTouches[0].clientX;
+    const diff = flagshipTouchStartX.current - flagshipTouchEndX.current;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) handleFlagshipNext();
+      else handleFlagshipPrev();
+    }
+  };
+
   // Compute visible projects based on circular wrap
   const visibleProjects = Array.from(
     { length: Math.min(visibleCount, totalProjects) },
-    (_, i) => carouselProjects[(activeProjectIndex + i) % totalProjects]
+    (_, i) => carouselProjects[(safeProjectIndex + i) % totalProjects]
   );
 
   const slideVariants: Variants = {
@@ -279,80 +335,145 @@ export const ProjectsShowcaseSection: React.FC = () => {
           )}
         </div>
 
-        {/* Flagship Group Project Spotlight (Distinguished UI) */}
-        {flagshipProjects.length > 0 && (
-          <div className="max-w-7xl mx-auto w-full px-1 sm:px-4 space-y-4">
-            {flagshipProjects.map((flagship) => (
-              <div
-                key={flagship.id}
-                onClick={() => setSelectedProject(flagship)}
-                className="group relative overflow-hidden rounded-3xl border border-[#243324]/10 dark:border-white/10 hover:border-emerald-500/40 bg-white dark:bg-[#1E2E1D] shadow-lg hover:shadow-2xl transition-all duration-400 cursor-pointer"
+        {/* Flagship Group Project Spotlight Carousel (one large card at a time) */}
+        {activeFlagship && (
+          <div className="max-w-7xl mx-auto w-full space-y-3">
+            <div className="relative max-w-7xl mx-auto px-7 sm:px-12 lg:px-14">
+              {/* Left Arrow */}
+              <button
+                type="button"
+                onClick={handleFlagshipPrev}
+                disabled={totalFlagships <= 1}
+                aria-label="Previous flagship project"
+                className="absolute left-2 sm:left-4 lg:left-1.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-full bg-white/95 dark:bg-[#1E2E1D]/95 text-[#1F2B1D] dark:text-white border border-[#243324]/15 dark:border-white/15 shadow-md flex items-center justify-center hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-500 transition-all duration-300 cursor-pointer disabled:opacity-30 disabled:pointer-events-none active:scale-90"
               >
-                <div className="relative grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
-                  {/* Left: Large Visual */}
-                  <div className="relative lg:col-span-5 h-56 sm:h-72 lg:h-auto min-h-[240px] bg-neutral-900 overflow-hidden">
-                    <BotCardImage bot={flagship} />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-black/15 lg:to-black/50 pointer-events-none" />
-                  </div>
+                <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+              </button>
 
-                  {/* Right: Distinguished Engineering Brief */}
-                  <div className="lg:col-span-7 p-5 sm:p-7 lg:p-8 flex flex-col justify-between gap-4">
-                    <div className="space-y-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
-                          <Layers className="w-3 h-3" />
-                          {flagship.category}
-                        </span>
-                        <span className="text-[11px] font-mono text-[#5B6B56] dark:text-[#9FB19A]">
-                          {flagship.wingName}
-                        </span>
-                      </div>
-                      <div>
-                        <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl text-[#1F2B1D] dark:text-white tracking-tight">
-                          {flagship.name}
-                        </h3>
-                        <p className="text-xs sm:text-sm font-mono text-emerald-700 dark:text-emerald-300 mt-1">
-                          {flagship.tagline}
-                        </p>
-                      </div>
+              {/* Right Arrow */}
+              <button
+                type="button"
+                onClick={handleFlagshipNext}
+                disabled={totalFlagships <= 1}
+                aria-label="Next flagship project"
+                className="absolute right-2 sm:right-4 lg:right-1.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-full bg-white/95 dark:bg-[#1E2E1D]/95 text-[#1F2B1D] dark:text-white border border-[#243324]/15 dark:border-white/15 shadow-md flex items-center justify-center hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-500 transition-all duration-300 cursor-pointer disabled:opacity-30 disabled:pointer-events-none active:scale-90"
+              >
+                <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+              </button>
 
-                      <p className="text-xs sm:text-sm text-[#4A5D44] dark:text-[#CBD7C7] font-light leading-relaxed line-clamp-3">
-                        {flagship.description}
-                      </p>
-
-                      {flagship.keyFeatures && flagship.keyFeatures.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {flagship.keyFeatures.slice(0, 4).map((feat, i) => (
-                            <span
-                              key={i}
-                              className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/80 dark:bg-[#1E2E1D]/90 text-[#2E3E2A] dark:text-[#D9E5D6] border border-[#243324]/10 dark:border-white/10"
-                            >
-                              {feat}
-                            </span>
-                          ))}
+              {/* Carousel Slider */}
+              <div
+                className="overflow-hidden px-0.5 sm:px-1 py-2"
+                onTouchStart={handleFlagshipTouchStart}
+                onTouchEnd={handleFlagshipTouchEnd}
+              >
+                <AnimatePresence mode="wait" custom={flagshipSlideDirection}>
+                  <motion.div
+                    key={activeFlagship.id}
+                    custom={flagshipSlideDirection}
+                    variants={slideVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    className="grid grid-cols-1"
+                  >
+                    <div
+                      onClick={() => setSelectedProject(activeFlagship)}
+                      className="group relative overflow-hidden rounded-3xl border border-[#243324]/10 dark:border-white/10 hover:border-emerald-500/40 bg-white dark:bg-[#1E2E1D] shadow-lg hover:shadow-2xl transition-all duration-400 cursor-pointer"
+                    >
+                      <div className="relative grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+                        {/* Left: Large Visual */}
+                        <div className="relative lg:col-span-5 h-56 sm:h-72 lg:h-auto min-h-[240px] bg-neutral-900 overflow-hidden">
+                          <BotCardImage bot={activeFlagship} />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-black/15 lg:to-black/50 pointer-events-none" />
                         </div>
-                      )}
-                    </div>
 
-                    <div className="pt-3 border-t border-[#243324]/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
-                      <div className="text-xs font-mono text-[#4A5D44] dark:text-[#CBD7C7]">
-                        {flagship.creator ? (
-                          <span>
-                            Built by: <span className="font-semibold text-[#1F2B1D] dark:text-white">{flagship.creator}</span>
-                          </span>
-                        ) : (
-                          <span>{flagship.weightClass}</span>
-                        )}
-                      </div>
-                      <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-amber-700 dark:text-amber-300 group-hover:translate-x-0.5 transition-transform">
-                        <span>Explore Flagship Architecture</span>
-                        <ArrowUpRight className="w-4 h-4" />
+                        {/* Right: Distinguished Engineering Brief */}
+                        <div className="lg:col-span-7 p-5 sm:p-7 lg:p-8 flex flex-col justify-between gap-4">
+                          <div className="space-y-3">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+                                <Layers className="w-3 h-3" />
+                                {activeFlagship.category}
+                              </span>
+                              <span className="text-[11px] font-mono text-[#5B6B56] dark:text-[#9FB19A]">
+                                {activeFlagship.wingName}
+                              </span>
+                            </div>
+                            <div>
+                              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl text-[#1F2B1D] dark:text-white tracking-tight">
+                                {activeFlagship.name}
+                              </h3>
+                              <p className="text-xs sm:text-sm font-mono text-emerald-700 dark:text-emerald-300 mt-1">
+                                {activeFlagship.tagline}
+                              </p>
+                            </div>
+
+                            <p className="text-xs sm:text-sm text-[#4A5D44] dark:text-[#CBD7C7] font-light leading-relaxed line-clamp-3">
+                              {activeFlagship.description}
+                            </p>
+
+                            {activeFlagship.keyFeatures && activeFlagship.keyFeatures.length > 0 && (
+                              <div className="flex flex-wrap gap-1.5 pt-1">
+                                {activeFlagship.keyFeatures.slice(0, 4).map((feat, i) => (
+                                  <span
+                                    key={i}
+                                    className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/80 dark:bg-[#1E2E1D]/90 text-[#2E3E2A] dark:text-[#D9E5D6] border border-[#243324]/10 dark:border-white/10"
+                                  >
+                                    {feat}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="pt-3 border-t border-[#243324]/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
+                            <div className="text-xs font-mono text-[#4A5D44] dark:text-[#CBD7C7]">
+                              {activeFlagship.creator ? (
+                                <span>
+                                  Built by:{' '}
+                                  <span className="font-semibold text-[#1F2B1D] dark:text-white">
+                                    {activeFlagship.creator}
+                                  </span>
+                                </span>
+                              ) : (
+                                <span>{activeFlagship.weightClass}</span>
+                              )}
+                            </div>
+                            <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-amber-700 dark:text-amber-300 group-hover:translate-x-0.5 transition-transform">
+                              <span>Explore Flagship Architecture</span>
+                              <ArrowUpRight className="w-4 h-4" />
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </div>
+                  </motion.div>
+                </AnimatePresence>
               </div>
-            ))}
+
+              {/* Flagship Pagination Indicator Dots */}
+              {totalFlagships > 1 && (
+                <div className="flex items-center justify-center gap-1.5 sm:gap-2 pt-2 sm:pt-3">
+                  {flagshipProjects.map((flagship, idx) => (
+                    <button
+                      key={flagship.id}
+                      type="button"
+                      onClick={() => {
+                        setFlagshipSlideDirection(idx > activeFlagshipIndex ? 'right' : 'left');
+                        setActiveFlagshipIndex(idx);
+                      }}
+                      className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        idx === activeFlagshipIndex
+                          ? 'w-6 sm:w-8 bg-emerald-600 dark:bg-emerald-400'
+                          : 'w-1.5 sm:w-2 bg-[#243324]/20 dark:bg-white/20 hover:bg-[#243324]/40'
+                      }`}
+                      aria-label={`Go to flagship project ${idx + 1}: ${flagship.name}`}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         )}
 
@@ -390,7 +511,7 @@ export const ProjectsShowcaseSection: React.FC = () => {
               <div className="overflow-hidden px-0.5 sm:px-1 py-2">
                 <AnimatePresence mode="wait" custom={slideDirection}>
                   <motion.div
-                    key={`${activeProjectIndex}-${visibleCount}`}
+                    key={`${safeProjectIndex}-${visibleCount}`}
                     custom={slideDirection}
                     variants={slideVariants}
                     initial="enter"
@@ -470,24 +591,26 @@ export const ProjectsShowcaseSection: React.FC = () => {
               </div>
 
               {/* Pagination Indicator Dots */}
-              <div className="flex items-center justify-center gap-1.5 sm:gap-2 pt-3 sm:pt-4">
-                {projects.map((bot, idx) => (
-                  <button
-                    key={bot.id}
-                    type="button"
-                    onClick={() => {
-                      setSlideDirection(idx > activeProjectIndex ? 'right' : 'left');
-                      setActiveProjectIndex(idx);
-                    }}
-                    className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === activeProjectIndex
-                        ? 'w-6 sm:w-8 bg-emerald-600 dark:bg-emerald-400'
-                        : 'w-1.5 sm:w-2 bg-[#243324]/20 dark:bg-white/20 hover:bg-[#243324]/40'
-                    }`}
-                    aria-label={`Go to project ${idx + 1}: ${bot.name}`}
-                  />
-                ))}
-              </div>
+              {totalProjects > 1 && (
+                <div className="flex items-center justify-center gap-1.5 sm:gap-2 pt-3 sm:pt-4">
+                  {carouselProjects.map((bot, idx) => (
+                    <button
+                      key={bot.id}
+                      type="button"
+                      onClick={() => {
+                        setSlideDirection(idx > safeProjectIndex ? 'right' : 'left');
+                        setActiveProjectIndex(idx);
+                      }}
+                      className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        idx === safeProjectIndex
+                          ? 'w-6 sm:w-8 bg-emerald-600 dark:bg-emerald-400'
+                          : 'w-1.5 sm:w-2 bg-[#243324]/20 dark:bg-white/20 hover:bg-[#243324]/40'
+                      }`}
+                      aria-label={`Go to project ${idx + 1}: ${bot.name}`}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -565,7 +688,10 @@ export const ProjectsShowcaseSection: React.FC = () => {
                 </p>
                 {selectedProject.creator && (
                   <p className="text-xs sm:text-sm font-mono text-[#4A5D44] dark:text-[#CBD7C7]">
-                    Project By: <span className="font-medium text-[#1F2B1D] dark:text-white">{selectedProject.creator}</span>
+                    Project By:{' '}
+                    <span className="font-medium text-[#1F2B1D] dark:text-white">
+                      {selectedProject.creator}
+                    </span>
                   </p>
                 )}
                 {selectedProject.featuredAward && (
@@ -660,22 +786,24 @@ export const ProjectsShowcaseSection: React.FC = () => {
               </div>
 
               {/* Key Engineering Innovations */}
-              <div className="space-y-3">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-[#657351] dark:text-[#A3B59E]">
-                  Critical Engineering Innovations
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {selectedProject.keyFeatures.map((feat, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3 rounded-xl bg-[#243324]/5 dark:bg-white/5 border border-[#243324]/10 dark:border-white/10 text-xs flex items-start gap-2"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </div>
-                  ))}
+              {selectedProject.keyFeatures && selectedProject.keyFeatures.length > 0 && (
+                <div className="space-y-3">
+                  <h4 className="text-xs font-mono uppercase tracking-wider text-[#657351] dark:text-[#A3B59E]">
+                    Critical Engineering Innovations
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {selectedProject.keyFeatures.map((feat, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3 rounded-xl bg-[#243324]/5 dark:bg-white/5 border border-[#243324]/10 dark:border-white/10 text-xs flex items-start gap-2"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Modal Footer */}
               <div className="pt-4 border-t border-[#243324]/10 dark:border-white/10 flex items-center justify-between">
