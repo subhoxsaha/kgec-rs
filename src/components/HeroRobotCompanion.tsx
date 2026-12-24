@@ -11,7 +11,7 @@ const EVENT_NOTIFICATION_ITEM: BotQuickQuestion = {
   label: 'Upcoming Event Alert',
   title: 'TECHTIX & ZYRO 2026',
   category: 'Event Alert',
-  answer: 'TECHTIX & ZYRO 2026 is our upcoming annual flagship event! Featuring 60kg Mechatronics ROBO-CLASH combat, Autonomous Line Track, Drone Gauntlet, and the 36-hour ZYRO AI Hackathon with ₹1,50,000+ in prizes.',
+  answer: 'TECHTIX & ZYRO 2026 is our upcoming annual flagship event! Featuring 60kg Mechatronics ROBO-CLASH combat, Autonomous Line Track, Drone Gauntlet, and the 24-hour ZYRO AI Hackathon with ₹1,50,000+ in prizes.',
   followUps: [
     {
       id: 'event-clash',
@@ -21,7 +21,7 @@ const EVENT_NOTIFICATION_ITEM: BotQuickQuestion = {
     {
       id: 'event-hack',
       label: 'ZYRO Hackathon',
-      answer: '36 hours of non-stop prototyping in AI, Robotics, and IoT with ₹50,000+ prize pool.',
+      answer: '24 hours of non-stop prototyping in AI, Robotics, and IoT with ₹50,000+ prize pool.',
     },
     {
       id: 'event-reg',

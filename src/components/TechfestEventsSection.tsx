@@ -124,7 +124,7 @@ export const TechfestEventsSection: React.FC<TechfestEventsSectionProps> = ({ on
             Sights of Techfest & Hackathons
           </h2>
           <p className="text-xs sm:text-sm lg:text-base text-[#4A5D44] dark:text-[#CBD7C7] font-light leading-relaxed">
-            Continuous captures from TECHTIX arena battles, makerspace R&D bootcamps, and 36-hour ZYRO hackathons flowing left to right. Click any image to freeze and view details.
+            Continuous captures from TECHTIX arena battles, makerspace R&D bootcamps, and 24-hour ZYRO hackathons flowing left to right. Click any image to freeze and view details.
           </p>
           {isAdminLoggedIn && (
             <button

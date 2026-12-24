@@ -114,8 +114,8 @@
     {
       "id": "zr-slam-hackathon",
       "fest": "ZYRO",
-      "title": "NEURAL-BOT: 36H Hardware & Edge Vision Hackathon",
-      "tagline": "Continuous 36-Hour Autonomous ROS2 & Edge AI Prototyping",
+      "title": "NEURAL-BOT: 24H Hardware & Edge Vision Hackathon",
+      "tagline": "Continuous 24-Hour Autonomous ROS2 & Edge AI Prototyping",
       "category": "Edge AI & ROS2 Hackathon",
       "arenaOrTrack": "KGEC Mechatronics Prototyping Hub & Hardware Workbench Floor",
       "prizePool": "₹50,000 + Hardware Accelerator Grants",
@@ -441,14 +441,14 @@
   "hackathonPhotos": [
     {
       "id": "zr-1",
-      "title": "Zyro : 36-Hour Hackathon",
+      "title": "Zyro : 24-Hour Hackathon",
       "category": "Non-Stop Hackathon",
       "imageUrl": "/events/zr-1.webp",
       "description": "Full-stack engineering teams developing computer vision models and robot firmware under the clock."
     },
     {
       "id": "zr-2",
-      "title": "Zyro : 36-Hour Hackathon",
+      "title": "Zyro : 24-Hour Hackathon",
       "category": "Non-Stop Hackathon",
       "imageUrl": "/events/zr-2.webp",
       "description": "Microcontroller programming, sensor fusion arrays, and real-time edge telemetry pipelines."

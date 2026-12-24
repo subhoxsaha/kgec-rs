@@ -124,7 +124,7 @@ export const BOT_QUICK_QUESTIONS: BotQuickQuestion[] = [
     label: 'TECHTIX vs ZYRO',
     category: 'Arenas',
     title: 'TECHTIX Fest & ZYRO Hackathon',
-    answer: 'TECHTIX is the annual inter-college tech fest featuring robot battles and innovation arenas, while ZYRO is our flagship 36-hour hackathon.',
+    answer: 'TECHTIX is the annual inter-college tech fest featuring robot battles and innovation arenas, while ZYRO is our flagship 24-hour hackathon.',
     navTarget: '#techtix-zyro',
     navLabel: 'Open TECHTIX & ZYRO Portal →',
     keywords: ['techtix', 'zyro', 'hackathon', 'fest', 'events', 'battles', 'robo-war'],
@@ -139,7 +139,7 @@ export const BOT_QUICK_QUESTIONS: BotQuickQuestion[] = [
       {
         id: 'fest-zyro-hack',
         label: 'ZYRO Hackathon',
-        answer: 'A 36-hour sprint solving challenges in Smart Automation, Edge AI, and Robotics with mentor support.',
+        answer: 'A 24-hour sprint solving challenges in Smart Automation, Edge AI, and Robotics with mentor support.',
         navTarget: '#techtix-zyro',
         navLabel: 'Explore ZYRO Hackathon Tracks →',
       },

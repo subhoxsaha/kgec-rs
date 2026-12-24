@@ -70,9 +70,9 @@ export const DEFAULT_FEST_PHASES: PhaseItem[] = [
   {
     step: '03',
     month: 'DEC',
-    title: '36H Sprint',
+    title: '24H Sprint',
     desc: 'Continuous fabrication, 3D printing & ROS2 coding.',
-    aiNote: '36 hours of continuous rapid prototyping, embedded ROS2 trajectory tuning, and edge vision optimization.',
+    aiNote: '24 hours of continuous rapid prototyping, embedded ROS2 trajectory tuning, and edge vision optimization.',
   },
   {
     step: '04',

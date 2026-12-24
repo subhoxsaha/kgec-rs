@@ -385,7 +385,7 @@ export const FestEventsEditor: React.FC = () => {
       {activeSubTab === 'timeline' && (
         <div className="space-y-3">
           <div className="text-xs text-[#526340] dark:text-[#A3B59E]">
-            Sprint timeline checkpoints and AI verification directives for the 36-hour challenge.
+            Sprint timeline checkpoints and AI verification directives for the 24-hour challenge.
           </div>
 
           <div className="space-y-2.5">

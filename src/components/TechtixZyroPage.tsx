@@ -373,7 +373,7 @@ export const TechtixZyroPage: React.FC<TechtixZyroPageProps> = ({ onBack }) => {
     {
       step: '03',
       month: 'DEC',
-      title: '36H Sprint',
+      title: '24H Sprint',
       desc: 'Continuous fabrication, 3D printing & ROS2 coding.',
     },
     {
@@ -455,7 +455,7 @@ export const TechtixZyroPage: React.FC<TechtixZyroPageProps> = ({ onBack }) => {
               }`}
             >
               <Zap className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-              ZYRO 36H
+              ZYRO 24H
             </button>
             <button
               type="button"
@@ -540,7 +540,7 @@ export const TechtixZyroPage: React.FC<TechtixZyroPageProps> = ({ onBack }) => {
               TECHTIX &amp; ZYRO Arenas
             </h1>
             <p className="text-xs sm:text-sm text-[#4A5D44] dark:text-[#CBD7C7] font-light">
-              Mechatronics combat championship &amp; 36-hour continuous edge-AI hardware hackathon.
+              Mechatronics combat championship &amp; 24-hour continuous edge-AI hardware hackathon.
             </p>
           </div>
 

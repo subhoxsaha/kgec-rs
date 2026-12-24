@@ -93,7 +93,7 @@ export const DEFAULT_OTHER_ACTIVITIES_PHOTOS: EventPhoto[] = [
 export const DEFAULT_HACKATHON_PHOTOS: EventPhoto[] = [
   {
     id: 'zr-1',
-    title: '36-Hour Robotics & AI Sprint',
+    title: '24-Hour Robotics & AI Sprint',
     category: 'Non-Stop Hackathon',
     imageUrl: '/events/zr-1.webp',
     description: 'Full-stack engineering teams developing computer vision models and robot firmware under the clock.',

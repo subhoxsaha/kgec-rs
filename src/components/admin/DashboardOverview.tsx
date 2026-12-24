@@ -92,7 +92,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       tag: 'Section 2',
       icon: Camera,
       count: `${totalPhotos} Photos`,
-      description: 'Techfest showcases, 36hr ZYRO Hackathons, and rural outreach photo archives.',
+      description: 'Techfest showcases, 24hr ZYRO Hackathons, and rural outreach photo archives.',
       color: 'from-purple-600/20 to-pink-600/10 border-purple-500/30 text-purple-400',
     },
     {
@@ -101,7 +101,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       tag: 'Section 3',
       icon: Trophy,
       count: `${festEvents?.length || 10} Events & Tracks`,
-      description: 'Robowars, Autonomous AGVs, Bionics, UAV tracks, 36H Hackathon phases, and challenge passages.',
+      description: 'Robowars, Autonomous AGVs, Bionics, UAV tracks, 24H Hackathon phases, and challenge passages.',
       color: 'from-amber-600/20 to-emerald-600/10 border-amber-500/30 text-amber-400',
     },
     {

@@ -133,7 +133,7 @@ export const TECHTIX_ZYRO_EVENTS: FestEvent[] = [
     ],
   },
 
-  // ZYRO 36H HACKATHON TRACKS
+  // ZYRO 24H HACKATHON TRACKS
   // Tracks prioritized from design specs (Picture-specified themes)
   {
     id: 'zyro-green-energy',
@@ -144,11 +144,11 @@ export const TECHTIX_ZYRO_EVENTS: FestEvent[] = [
     arenaOrTrack: 'Smart power management & energy efficiency systems',
     prizePool: 'â‚¹40,000+',
     teamSize: '3â€“5 Developers',
-    duration: '36 Hours Continuous',
+    duration: '24 Hours Continuous',
     description:
       'Design bleeding-edge automation and robotics systems dedicated to revolutionizing renewable energy. Build smart power management grids, drastically improve energy efficiency, and engineer autonomous solutions that scale green energy production for a zero-carbon future.',
     rulesHighlights: [
-      'Complete repository code and hardware assembly built during the 36-hour sprint',
+      'Complete repository code and hardware assembly built during the 24-hour sprint',
       'Open hardware integration (Raspberry Pi 5, Jetson Orin Nano, ESP32)',
       'Live demonstration with random floor obstacles and zero human intervention',
     ],
@@ -173,7 +173,7 @@ export const TECHTIX_ZYRO_EVENTS: FestEvent[] = [
     arenaOrTrack: 'Road maintenance & structural monitoring environments',
     prizePool: 'â‚¹35,000+',
     teamSize: '3â€“5 Developers',
-    duration: '36 Hours Continuous',
+    duration: '24 Hours Continuous',
     description:
       'Develop autonomous robotic systems and smart IoT arrays that modernize public infrastructure. Build hardware solutions capable of maintaining roads, monitoring structural integrity in real-time, optimizing urban transit, and forming the backbone of fully connected smart cities.',
     rulesHighlights: [
@@ -202,7 +202,7 @@ export const TECHTIX_ZYRO_EVENTS: FestEvent[] = [
     arenaOrTrack: 'Pollution tracking & waste sorting environments',
     prizePool: 'â‚¹35,000+',
     teamSize: '3â€“5 Developers',
-    duration: '36 Hours Continuous',
+    duration: '24 Hours Continuous',
     description:
       'Engineer innovative hardware technologies to combat the global climate crisis head-on. Create precision systems for widespread pollution tracking, autonomous waste sorting, ecosystem protection, and radical atmospheric restoration architectures.',
     rulesHighlights: [
@@ -231,7 +231,7 @@ export const TECHTIX_ZYRO_EVENTS: FestEvent[] = [
     arenaOrTrack: 'Recycling & sustainable production pipelines',
     prizePool: 'â‚¹35,000+',
     teamSize: '3â€“5 Developers',
-    duration: '36 Hours Continuous',
+    duration: '24 Hours Continuous',
     description:
       'Architect advanced robotic and automated solutions that enforce environmentally responsible practices across industries. Focus on creating closed-loop recycling mechanisms, reducing industrial footprints, and establishing sustainable production pipelines.',
     rulesHighlights: [
@@ -260,7 +260,7 @@ export const TECHTIX_ZYRO_EVENTS: FestEvent[] = [
     arenaOrTrack: "Smart farm & irrigation environments",
     prizePool: "â‚¹35,000+",
     teamSize: "3â€“5 Developers",
-    duration: "36 Hours Continuous",
+    duration: "24 Hours Continuous",
     description: "Transform the agricultural sector with advanced agritech and precision farming hardware. Implement autonomous drone monitoring, robotic harvesting networks, AI-driven soil analysis, and smart irrigation matrices to maximize yield while minimizing resource waste.",
     rulesHighlights: [
       "Open hardware integration (Raspberry Pi 5, Jetson Orin Nano, ESP32)",
@@ -288,7 +288,7 @@ export const TECHTIX_ZYRO_EVENTS: FestEvent[] = [
     arenaOrTrack: "Clinical & care environment simulations",
     prizePool: "â‚¹40,000+",
     teamSize: "3â€“5 Developers",
-    duration: "36 Hours Continuous",
+    duration: "24 Hours Continuous",
     description: "Build the next generation of life-saving medical hardware. Design highly responsive robotics for surgical assistance, intelligent wearables for real-time remote patient monitoring, and automated diagnostic tools that make elite healthcare scalable and accessible.",
     rulesHighlights: [
       "Open hardware integration (Raspberry Pi 5, Jetson Orin Nano, ESP32)",
@@ -316,7 +316,7 @@ export const TECHTIX_ZYRO_EVENTS: FestEvent[] = [
     arenaOrTrack: "No theme constraints - any real-world problem",
     prizePool: "â‚¹50,000+",
     teamSize: "3â€“5 Developers",
-    duration: "36 Hours Continuous",
+    duration: "24 Hours Continuous",
     description: "Break boundaries with completely unconstrained, creative robotics solutions. Address any complex real-world problem outside the predefined themes by engineering novel hardware, experimental automation, and visionary technological breakthroughs.",
     rulesHighlights: [
       "Open hardware integration (Raspberry Pi 5, Jetson Orin Nano, ESP32)",
